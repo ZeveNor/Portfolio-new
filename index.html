@@ -1,1105 +1,582 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
 <head>
-  <meta charset='UTF-8'/>
-  <meta name='viewport' content='width=device-width, initial-scale=1.0'/>
-  <title>Document</title>
-  <link rel='stylesheet' href='./as.css' />
-  <!-- <link rel='stylesheet' href='./test/uptime.css' />
-  <link rel='stylesheet' href='./test/intro.css' />
-  <link rel='stylesheet' href='./test/mac.css' />
-  <link rel='stylesheet' href='./test/gallery.css' />
-  <link rel='stylesheet' href='./test/blob.css' />
-  <link rel='stylesheet' href='./test/contribute.css' /> -->
-  <head>
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  </head>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-
-  <script src="https://unpkg.com/swapy/dist/swapy.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/vendor/three.r134.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.globe.min.js"></script>
-
-  <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-    body{
-      user-select: none;
-    }
-    .bg{
-      position: relative;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-    }
-    .custom-navbar {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(1px);
-        padding: 12px 0;
-    }
-    .modal-cus{
-      background-color: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      color: white ;
-    }
-    .page-loader {
-      position: fixed;
-      top: 0; 
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background:url ('./img.png') ; 
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999; 
-    }
- 
-    .modal-body {
-      height: 100%;
-    }
-
-    .containers {
-      display: flex;
-      justify-content: center;
-      align-items: center;  
-      height: 100%;
-    }
-
-    .swiper-slide img {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
- 
-    .swiper-pagination-bullet{
-      background-color: #ffffff !important;
-    }
-  </style>
-</head> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zevenor | Developer</title>
+  <meta name="description" content="Zev is a Solution Developer at Utotech who builds web apps, backends and neural networks. Explore a 3D city made from every day of commits on GitHub.">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script type="module" src="./js/main.js"></script>
+</head>
 <body>
-  <div class="page-loader" id="page-loader"> 
-    <span class="spinner-border text-primary" role="status">
-      <span class="visually-hidden">Loading...</span>
-    </span>
-  </div>
-  <script>
-    window.onload = function () { 
-      const loader = document.getElementById('page-loader');
-      if (loader) {
-        loader.style.display = 'none'; 
-      }
-    };
-  </script>
-  <div class="navbar navbar-expand-lg fixed-top custom-navbar">
-    <div class="container px-sm-5 px-0">
-      <a href="https://github.com/ZeveNor" class="ps-4  navbar-brand text-white fw-bold d-flex align-items-center">
-        ZEVENOR
-      </a>
-    
-      <button class="navbar-toggler border-0" data-bs-theme="dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <div class="border-bottom mx-4 "></div>
-        <ul class="navbar-nav ms-auto px-4"> 
-          <li class="nav-item"><a href="#first-content" class="nav-link text-white fw-medium">Introduce</a></li>
-          <li class="nav-item"><a href="#start" class="nav-link text-white fw-medium">Showcase</a></li>
-          <li class="nav-item"><a href="#avp" class="nav-link text-white fw-medium">Status</a></li> 
-          <li class="nav-item"><a href="#" class="nav-link fw-medium disabled" style="color: rgba(255, 255, 255, 0.591) !important;" aria-disabled="true">Shop <span style="font-size: 12px !important;">( กำลังพัฒนา )</span></a></li>
-          <li class="nav-item">
-            <div data-bs-toggle="modal" data-bs-target="#Donate" class="nav-link text-white fw-medium">
-              &nbsp;
-              <img src='./qrEngine.svg' alt=''/>
-            </div> 
-          </li>
-        </ul>
-      </div>
-    </div>
+  <a class="skip" href="#work">Skip to projects</a>
+  <canvas id="city" aria-hidden="true"></canvas>
+  <div id="city-tip" class="city-tip" role="status" hidden></div>
+  <div class="explore-ui" id="explore-ui" hidden>
+    <p>Drag to turn, scroll or pinch to zoom, right-drag to move. Point at a tower to see its day.</p>
+    <button type="button" id="explore-exit">Back to the page <kbd>Esc</kbd></button>
   </div>
 
-  <div class="modal fade" id="Donate" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-md">
-      <div class="modal-content modal-cus">
-        <div class="modal-header d-flex justify-content-center" style=" border-bottom: 1px solid rgba(255, 255, 255, 0.256);">
-          <h1 class="modal-title fs-5">Promptpay Donate </h1>
+  <dialog class="palette" id="palette" aria-label="Jump to">
+    <input id="palette-input" type="text" placeholder="Type a section, a year, or an action" autocomplete="off"
+      role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+    <ul id="palette-list" role="listbox"></ul>
+    <p class="palette-help"><kbd>↑</kbd> <kbd>↓</kbd> to choose, <kbd>Enter</kbd> to go, <kbd>Esc</kbd> to close</p>
+  </dialog>
+
+  <header class="nav" id="site-nav">
+    <a class="brand" href="#top">Zevenor</a>
+    <nav class="nav-links" aria-label="Sections">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#stack">Stack</a>
+      <a href="#lab">Lab</a>
+      <a href="#story">Story</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="lang-btn" id="lang-toggle" data-no-i18n><span data-lang="en">EN</span><span data-lang="th">TH</span></button>
+      <button type="button" class="kbd-btn" id="open-palette" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">Jump to <kbd id="kbd-hint">Ctrl K</kbd></button>
+      <a class="btn primary hire" href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="now-row">
+          <a class="now" href="https://donate.flune.xyz"><span class="now-dot" aria-hidden="true"></span> Building <strong>Flune</strong> on the side</a>
         </div>
-        <div class="modal-body d-flex justify-content-center"> 
-          <div id="output" class="image"></div>
-        </div> 
-        <div class="modal-footer d-flex justify-content-center" style="border-top: 1px solid rgba(255, 255, 255, 0.256);">
-            <h6>สแกนคิวอาร์โค้ดพร้อมเพย์เพื่อสนับสนุนเรา</h6>
+        <p class="hello">Hi, I am</p>
+        <h1 id="hero-title">Zevenor</h1>
+        <p class="role">Solution Developer <span>at Utotech</span></p>
+        <p class="lede">Backend and full stack. I build web apps, backends and the occasional neural network, from the database to the network cable.</p>
+        <div class="cta">
+          <button type="button" class="btn primary" id="explore">Explore the city in 3D</button>
+        </div>
+        <dl class="facts">
+          <div><dd id="fact-total">6,615</dd><dt>Contributions since 2020</dt></div>
+          <div><dd id="fact-repos">39</dd><dt>Public repositories</dt></div>
+          <div><dd id="fact-years">6 years</dd><dt>Writing code</dt></div>
+        </dl>
+      </div>
+
+      <div class="horizon" aria-hidden="true"></div>
+      <figure class="portrait">
+        <img src="./src/zev.png" alt="Zev in a black suit, black and white portrait" width="446" height="1100" fetchpriority="high">
+      </figure>
+
+      <div class="city-bar">
+        <p class="city-note">The city behind me is my GitHub. Every tower is one day of commits, <span class="sw sw-low" aria-hidden="true"></span> grey for quiet days, <span class="sw sw-high" aria-hidden="true"></span> blue for busy ones.</p>
+        <div class="years" id="years" role="group" aria-label="Show contributions for year"></div>
+        <p class="city-stats" id="city-stats" aria-live="polite">Loading contributions from GitHub…</p>
+      </div>
+    </section>
+
+    <!-- ===================== WORK ===================== -->
+    <section id="work" class="work">
+      <div class="wall" aria-hidden="true"><div class="wall-track"><img src="./src/showcase/s1-coffee.jpg" alt="" loading="lazy"><img src="./src/showcase/work-flune-donate.jpg" alt="" loading="lazy"><img src="./src/showcase/s2-skincare.jpg" alt="" loading="lazy"><img src="./src/showcase/work-unicow.jpg" alt="" loading="lazy"><img src="./src/showcase/s3-ceramics.jpg" alt="" loading="lazy"><img src="./src/showcase/work-shop.jpg" alt="" loading="lazy"><img src="./src/showcase/s4-candles.jpg" alt="" loading="lazy"><img src="./src/showcase/work-predictdetail.jpg" alt="" loading="lazy"><img src="./src/showcase/s5-tea.jpg" alt="" loading="lazy"><img src="./src/showcase/work-shortcut.jpg" alt="" loading="lazy"><img src="./src/showcase/s6-apparel.jpg" alt="" loading="lazy"><img src="./src/showcase/work-travel.jpg" alt="" loading="lazy"><img src="./src/showcase/s1-coffee.jpg" alt="" loading="lazy"><img src="./src/showcase/work-flune-donate.jpg" alt="" loading="lazy"><img src="./src/showcase/s2-skincare.jpg" alt="" loading="lazy"><img src="./src/showcase/work-unicow.jpg" alt="" loading="lazy"><img src="./src/showcase/s3-ceramics.jpg" alt="" loading="lazy"><img src="./src/showcase/work-shop.jpg" alt="" loading="lazy"><img src="./src/showcase/s4-candles.jpg" alt="" loading="lazy"><img src="./src/showcase/work-predictdetail.jpg" alt="" loading="lazy"><img src="./src/showcase/s5-tea.jpg" alt="" loading="lazy"><img src="./src/showcase/work-shortcut.jpg" alt="" loading="lazy"><img src="./src/showcase/s6-apparel.jpg" alt="" loading="lazy"><img src="./src/showcase/work-travel.jpg" alt="" loading="lazy"></div></div>
+      <div class="section-head over-wall">
+        <h2 class="section-title">Things I’ve built</h2>
+        <p class="section-lede">Products people use, client systems, and experiments with neural networks.</p>
+      </div>
+
+      <div class="reel" id="story-scroll" style="--n:11">
+        <i class="snap" style="top:0svh" aria-hidden="true"></i><i class="snap" style="top:100svh" aria-hidden="true"></i><i class="snap" style="top:200svh" aria-hidden="true"></i><i class="snap" style="top:300svh" aria-hidden="true"></i><i class="snap" style="top:400svh" aria-hidden="true"></i><i class="snap" style="top:500svh" aria-hidden="true"></i><i class="snap" style="top:600svh" aria-hidden="true"></i><i class="snap" style="top:700svh" aria-hidden="true"></i><i class="snap" style="top:800svh" aria-hidden="true"></i><i class="snap" style="top:900svh" aria-hidden="true"></i><i class="snap" style="top:1000svh" aria-hidden="true"></i>
+        <div class="story-sticky">
+          <div class="story-track">
+            <article class="chapter" id="flune" aria-labelledby="flune-t">
+              <div class="ch-text">
+                <p class="ch-num"><b>01</b> of 11<span>2026, live product</span></p>
+                <h3 id="flune-t">Flune</h3>
+                <p class="ch-lede">A donation platform for Thai streamers and creators. Viewers pay by bank transfer, PromptPay QR or TrueMoney, and the money goes straight to the creator’s own account.</p>
+                <p class="ch-detail">The hard part is trust without holding anyone’s money. Flune never touches the funds: it only sees the slip, checks it with the bank, then pushes the alert onto the stream in seconds. Revenue comes from monthly plans, so donations stay at 0% fee.</p>
+                <ul class="tools" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/react.svg)" aria-hidden="true"></span>React</li><li><span class="ico" style="--icon:url(./src/icons/cloudflare.svg)" aria-hidden="true"></span>Cloudflare</li><li><span class="ico txt" aria-hidden="true">API</span>Slip check</li><li><span class="ico txt" aria-hidden="true">OBS</span>Overlays</li></ul>
+                <p class="links"><a href="https://donate.flune.xyz">Visit donate.flune.xyz</a></p>
+              </div>
+              <div class="ch-media "><div class="card-media"><img src="./src/work/flune-donate.png" alt="Flune landing page with a streamer’s donation page and a live stream alert" loading="lazy"></div></div>
+              <div class="ch-flow">
+                <p class="flow-label">How it fits together</p>
+                <ol class="flow"><li data-kind="client"><span class="kind">Client</span><b>Viewer</b><small>Scans a PromptPay QR or sends a transfer slip</small></li><li data-kind="payment"><span class="kind">Payment</span><b>Bank, PromptPay, TrueMoney</b><small>Money lands in the creator’s own account</small></li><li data-kind="backend"><span class="kind">Backend</span><b>Flune API</b><small>Checks the slip with the bank</small></li><li data-kind="database"><span class="kind">Database</span><b>Records</b><small>Donations, members, goals, sounds</small></li><li data-kind="frontend"><span class="kind">Frontend</span><b>OBS overlay</b><small>Alert, goal bar and leaderboard on stream</small></li></ol>
+              </div>
+            </article>
+            <article class="chapter" id="plan" aria-labelledby="plan-t">
+              <div class="ch-text">
+                <p class="ch-num"><b>02</b> of 11<span>Client project</span></p>
+                <h3 id="plan-t">Floor plan lot reader</h3>
+                <p class="ch-lede">Reads a store’s vector PDF floor plan and finds every shelf, fixture and rentable lot, then hands them to a web app where the team manages each lot.</p>
+                <p class="ch-detail">Instead of training a model to spot shelves in a picture, it reads the PDF’s own drawing commands, the lines and rectangles the architect drew. It clusters them into blocks and filters the noise, so the plan stays 100% sharp. The product is private, so this is an animation of how it works.</p>
+                <ul class="tools" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/python.svg)" aria-hidden="true"></span>Python</li><li><span class="ico" style="--icon:url(./src/icons/fastapi.svg)" aria-hidden="true"></span>FastAPI</li><li><span class="ico txt" aria-hidden="true">PDF</span>PyMuPDF</li><li><span class="ico" style="--icon:url(./src/icons/docker.svg)" aria-hidden="true"></span>Docker</li></ul>
+                
+              </div>
+              <div class="ch-media plan-wrap"><div class="card-media plan">
+            <canvas id="stalls" width="960" height="400" role="img" aria-label="Animation: a floor plan is scanned into numbered lots, each lot gets a status, and someone books an open one"></canvas>
+          </div><ul class="plan-legend" aria-label="Lot status, live from the animation"><li><span class="sw sw-open" aria-hidden="true"></span> Open <b id="lg-open">0</b></li><li><span class="sw sw-booked" aria-hidden="true"></span> Booked <b id="lg-booked">0</b></li><li><span class="sw sw-held" aria-hidden="true"></span> Held <b id="lg-held">0</b></li></ul></div>
+              <div class="ch-flow">
+                <p class="flow-label">How it fits together</p>
+                <ol class="flow"><li data-kind="input"><span class="kind">Input</span><b>Vector PDF</b><small>Floor plan straight from the architect</small></li><li data-kind="backend"><span class="kind">Backend</span><b>FastAPI service</b><small>Takes an upload or a URL</small></li><li data-kind="service"><span class="kind">Service</span><b>PyMuPDF parser</b><small>Reads drawing commands, clusters blocks</small></li><li data-kind="database"><span class="kind">Database</span><b>JSON lots</b><small>Coordinates for every shelf and lot</small></li><li data-kind="frontend"><span class="kind">Frontend</span><b>Management app</b><small>Book, hold and release lots</small></li></ol>
+              </div>
+            </article>
+            <article class="chapter" id="eightycctv" aria-labelledby="eightycctv-t">
+              <div class="ch-text">
+                <p class="ch-num"><b>03</b> of 11<span>2025, computer vision</span></p>
+                <h3 id="eightycctv-t">EightyCCTV</h3>
+                <p class="ch-lede">A parking lot that watches itself. Cameras stream the lot live, a detector reads number plates at the gate, and every slot knows if it’s taken.</p>
+                <p class="ch-detail">Cameras speak RTSP and browsers don’t. The Bun server spawns one FFmpeg process per camera and pushes frames to every open dashboard over WebSockets, so viewers share one stream per camera. Plates, slots and entries go through a JWT-protected REST API into PostgreSQL.</p>
+                <ul class="tools" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/bun.svg)" aria-hidden="true"></span>Bun</li><li><span class="ico" style="--icon:url(./src/icons/typescript.svg)" aria-hidden="true"></span>TypeScript</li><li><span class="ico" style="--icon:url(./src/icons/postgresql.svg)" aria-hidden="true"></span>PostgreSQL</li><li><span class="ico" style="--icon:url(./src/icons/nextdotjs.svg)" aria-hidden="true"></span>Next.js</li><li><span class="ico" style="--icon:url(./src/icons/daisyui.svg)" aria-hidden="true"></span>daisyUI</li><li><span class="ico" style="--icon:url(./src/icons/firebase.svg)" aria-hidden="true"></span>Firebase</li><li><span class="ico" style="--icon:url(./src/icons/ultralytics.svg)" aria-hidden="true"></span>YOLO</li><li><span class="ico" style="--icon:url(./src/icons/jsonwebtokens.svg)" aria-hidden="true"></span>JWT</li></ul>
+                <p class="links"><a href="https://github.com/ZeveNor/EightyCCTV">Frontend source</a> <a href="https://github.com/ZeveNor/EightyCCTV-core">Backend source</a></p>
+              </div>
+              <div class="ch-media "><div class="card-media scene3d">
+            <canvas id="parking" aria-hidden="true"></canvas>
+            <canvas id="parking-overlay" class="overlay" aria-hidden="true"></canvas>
+          </div><div class="cctv-live"><p class="cctv-free">Free slots <b id="pk-free">0 of 16</b></p><ol class="cctv-log" id="pk-log" aria-label="Recent events from the animation"></ol></div></div>
+              <div class="ch-flow">
+                <p class="flow-label">How it fits together</p>
+                <ol class="flow"><li data-kind="input"><span class="kind">Input</span><b>IP cameras</b><small>RTSP video from the lot</small></li><li data-kind="service"><span class="kind">Service</span><b>FFmpeg</b><small>Spawned by Bun, one per camera</small></li><li data-kind="backend"><span class="kind">Backend</span><b>Bun API</b><small>WebSocket frames, REST for slots and plates</small></li><li data-kind="ai"><span class="kind">AI</span><b>YOLO + CNN</b><small>Reads plates, marks slots taken</small></li><li data-kind="database"><span class="kind">Database</span><b>PostgreSQL</b><small>Slots, plates, entries, members</small></li><li data-kind="frontend"><span class="kind">Frontend</span><b>Next.js dashboard</b><small>Live view, free slots, history</small></li></ol>
+              </div>
+            </article>
+            <article class="chapter" id="flappy" aria-labelledby="flappy-t">
+              <div class="ch-text">
+                <p class="ch-num"><b>04</b> of 11<span>2025, neural network</span></p>
+                <h3 id="flappy-t">Flappy Bird that teaches itself</h3>
+                <p class="ch-lede">A population of birds, each with its own small neural network. Nobody tells them how to fly. They learn by evolution.</p>
+                <p class="ch-detail">Each bird looks at where the next pipe is and its network decides whether to flap. When the whole generation crashes, the birds that lasted longest are copied, mixed and mutated into the next one. Based on Evolutionary Algorithms and Neural Networks by Seyedali Mirjalili.</p>
+                <ul class="tools" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/javascript.svg)" aria-hidden="true"></span>JavaScript</li><li><span class="ico txt" aria-hidden="true">HTML</span>Canvas</li><li><span class="ico" style="--icon:url(./src/icons/githubpages.svg)" aria-hidden="true"></span>GitHub Pages</li></ul>
+                <p class="links"><a href="https://zevenor.github.io/flappy-bird/">Play it</a> <a href="https://github.com/ZeveNor/flappy-bird">Source</a> <a href="#lab">Try the mini version</a></p>
+              </div>
+              <div class="ch-media "><div class="card-media"><iframe src="https://www.youtube-nocookie.com/embed/6ZmfrgC-uo8" title="Flappy Bird neural network reaching a high score" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+              <div class="ch-flow">
+                <p class="flow-label">How it fits together</p>
+                <ol class="flow"><li data-kind="frontend"><span class="kind">Frontend</span><b>Game loop</b><small>Canvas, every frame</small></li><li data-kind="input"><span class="kind">Input</span><b>What a bird sees</b><small>Its height and the next pipe</small></li><li data-kind="ai"><span class="kind">AI</span><b>Neural network</b><small>One small net per bird decides to flap</small></li><li data-kind="service"><span class="kind">Service</span><b>Fitness</b><small>How long each bird survived</small></li><li data-kind="ai"><span class="kind">AI</span><b>Genetic algorithm</b><small>Select, cross over, mutate</small></li><li data-kind="hosting"><span class="kind">Hosting</span><b>GitHub Pages</b><small>Runs fully in the browser</small></li></ol>
+              </div>
+            </article>
+            <article class="chapter" id="pharmacy" aria-labelledby="pharmacy-t">
+              <div class="ch-text">
+                <p class="ch-num"><b>05</b> of 11<span>2025, deep learning</span></p>
+                <h3 id="pharmacy-t">Pharmacy stock forecast</h3>
+                <p class="ch-lede">An LSTM that predicts how much of each drug a pharmacy will sell, so the shop orders the right amount before demand arrives.</p>
+                <p class="ch-detail">Sales history from Google Sheets is joined with rainfall and temperature, cleaned with pandas and fed to an LSTM built in TensorFlow. An API serves the forecasts and a web dashboard shows predicted demand next to actual sales.</p>
+                <ul class="tools" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/python.svg)" aria-hidden="true"></span>Python</li><li><span class="ico" style="--icon:url(./src/icons/pandas.svg)" aria-hidden="true"></span>pandas</li><li><span class="ico" style="--icon:url(./src/icons/tensorflow.svg)" aria-hidden="true"></span>TensorFlow</li><li><span class="ico" style="--icon:url(./src/icons/scikitlearn.svg)" aria-hidden="true"></span>scikit-learn</li><li><span class="ico" style="--icon:url(./src/icons/fastapi.svg)" aria-hidden="true"></span>FastAPI</li><li><span class="ico" style="--icon:url(./src/icons/postgresql.svg)" aria-hidden="true"></span>PostgreSQL</li><li><span class="ico" style="--icon:url(./src/icons/googlesheets.svg)" aria-hidden="true"></span>Sheets API</li><li><span class="ico" style="--icon:url(./src/icons/digitalocean.svg)" aria-hidden="true"></span>DigitalOcean</li><li><span class="ico" style="--icon:url(./src/icons/firebase.svg)" aria-hidden="true"></span>Firebase</li></ul>
+                <p class="links"><a href="https://github.com/ZeveNor/Phamacy-Predict">Frontend source</a> <a href="https://github.com/ZeveNor/Phamacy-Predict-Core">Backend source</a></p>
+              </div>
+              <div class="ch-media "><div class="card-media"><img src="./src/work/predictdetail.png" alt="Dashboard showing predicted drug demand next to actual sales" loading="lazy"></div></div>
+              <div class="ch-flow">
+                <p class="flow-label">How it fits together</p>
+                <ol class="flow"><li data-kind="database"><span class="kind">Database</span><b>Google Sheets</b><small>Sales history</small></li><li data-kind="service"><span class="kind">Service</span><b>pandas</b><small>Clean and join weather features</small></li><li data-kind="ai"><span class="kind">AI</span><b>LSTM</b><small>TensorFlow model predicts next sales</small></li><li data-kind="backend"><span class="kind">Backend</span><b>FastAPI</b><small>Serves forecasts, on DigitalOcean</small></li><li data-kind="database"><span class="kind">Database</span><b>PostgreSQL</b><small>Stores results</small></li><li data-kind="frontend"><span class="kind">Frontend</span><b>Dashboard</b><small>JavaScript and Bootstrap, on Firebase</small></li></ol>
+              </div>
+            </article>
+            <article class="chapter" id="unicow" aria-labelledby="unicow-t">
+              <div class="ch-text">
+                <p class="ch-num"><b>06</b> of 11<span>2024, full stack</span></p>
+                <h3 id="unicow-t">Unicow, class attendance</h3>
+                <p class="ch-lede">An attendance system for university classes. Teachers set up subjects, sections and students, then check each class in as present, late or absent.</p>
+                <p class="ch-detail">The frontend is plain HTML, JavaScript and Bootstrap on GitHub Pages, so it costs nothing to host. An Express API on PostgreSQL holds curricula, subjects, sections and attendance, with soft delete and restore so nothing is lost by accident. Student photos upload through multer into Firebase Storage.</p>
+                <ul class="tools" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/html5.svg)" aria-hidden="true"></span>HTML</li><li><span class="ico" style="--icon:url(./src/icons/javascript.svg)" aria-hidden="true"></span>JavaScript</li><li><span class="ico" style="--icon:url(./src/icons/bootstrap.svg)" aria-hidden="true"></span>Bootstrap</li><li><span class="ico" style="--icon:url(./src/icons/nodedotjs.svg)" aria-hidden="true"></span>Node.js</li><li><span class="ico" style="--icon:url(./src/icons/express.svg)" aria-hidden="true"></span>Express</li><li><span class="ico" style="--icon:url(./src/icons/postgresql.svg)" aria-hidden="true"></span>PostgreSQL</li><li><span class="ico" style="--icon:url(./src/icons/firebase.svg)" aria-hidden="true"></span>Firebase</li><li><span class="ico" style="--icon:url(./src/icons/githubpages.svg)" aria-hidden="true"></span>GitHub Pages</li></ul>
+                <p class="links"><a href="https://zevenor.github.io/Unicow/index.html">Open the app</a> <a href="https://github.com/ZeveNor/Unicow">Frontend source</a> <a href="https://github.com/ZeveNor/Unicow-core">Backend source</a></p>
+              </div>
+              <div class="ch-media"><div class="card-media plan"><canvas id="classroom" width="960" height="400" role="img" aria-label="Animation: a classroom of 30 seats is checked in one by one as present, late or absent while an attendance dashboard fills up"></canvas></div><ul class="plan-legend" aria-label="Attendance, live from the animation"><li><span class="sw sw-held" aria-hidden="true"></span> Present <b id="cl-present">0</b></li><li><span class="sw sw-booked" aria-hidden="true"></span> Late <b id="cl-late">0</b></li><li><span class="sw sw-open" aria-hidden="true"></span> Absent <b id="cl-absent">0</b></li></ul></div>
+              <div class="ch-flow">
+                <p class="flow-label">How it fits together</p>
+                <ol class="flow"><li data-kind="client"><span class="kind">Client</span><b>Teacher</b><small>Checks the class in</small></li><li data-kind="frontend"><span class="kind">Frontend</span><b>Static web app</b><small>HTML, JavaScript, Bootstrap on GitHub Pages</small></li><li data-kind="backend"><span class="kind">Backend</span><b>Express API</b><small>Subjects, sections, students, attendance</small></li><li data-kind="database"><span class="kind">Database</span><b>PostgreSQL</b><small>Records with soft delete and restore</small></li><li data-kind="service"><span class="kind">Service</span><b>Firebase Storage</b><small>Student photos, uploaded via multer</small></li></ol>
+              </div>
+            </article>
+            <article class="chapter" id="shop" aria-labelledby="shop-t">
+              <div class="ch-text">
+                <p class="ch-num"><b>07</b> of 11<span>2025, full stack</span></p>
+                <h3 id="shop-t">Digital goods shop</h3>
+                <p class="ch-lede">A storefront for game accounts, in-game items and other digital products, with its own backend for orders and inventory.</p>
+                <p class="ch-detail">The storefront is Next.js with Tailwind and React Aria, in Thai and English through i18next. The Express API handles sign-in with bcrypt-hashed passwords and JWT cookies, stores data in both MongoDB and PostgreSQL, and sends email through Mailgun.</p>
+                <ul class="tools" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/nextdotjs.svg)" aria-hidden="true"></span>Next.js</li><li><span class="ico" style="--icon:url(./src/icons/react.svg)" aria-hidden="true"></span>React</li><li><span class="ico" style="--icon:url(./src/icons/tailwindcss.svg)" aria-hidden="true"></span>Tailwind</li><li><span class="ico" style="--icon:url(./src/icons/i18next.svg)" aria-hidden="true"></span>i18next</li><li><span class="ico" style="--icon:url(./src/icons/express.svg)" aria-hidden="true"></span>Express</li><li><span class="ico" style="--icon:url(./src/icons/jsonwebtokens.svg)" aria-hidden="true"></span>JWT</li><li><span class="ico" style="--icon:url(./src/icons/mongodb.svg)" aria-hidden="true"></span>MongoDB</li><li><span class="ico" style="--icon:url(./src/icons/postgresql.svg)" aria-hidden="true"></span>PostgreSQL</li><li><span class="ico" style="--icon:url(./src/icons/firebase.svg)" aria-hidden="true"></span>Firebase</li><li><span class="ico txt" aria-hidden="true">AWS</span>AWS</li></ul>
+                <p class="links"><a href="https://github.com/ZeveNor/shop">Frontend source</a> <a href="https://github.com/ZeveNor/shop-core">Backend source</a></p>
+              </div>
+              <div class="ch-media "><div class="card-media"><img src="./src/work/shop.png" alt="Storefront page of the e-commerce site" loading="lazy"></div></div>
+              <div class="ch-flow">
+                <p class="flow-label">How it fits together</p>
+                <ol class="flow"><li data-kind="client"><span class="kind">Client</span><b>Shopper</b><small>Browses and buys</small></li><li data-kind="frontend"><span class="kind">Frontend</span><b>Next.js storefront</b><small>Tailwind, React Aria, Thai and English</small></li><li data-kind="backend"><span class="kind">Backend</span><b>Express API</b><small>JWT cookies, bcrypt passwords</small></li><li data-kind="database"><span class="kind">Database</span><b>MongoDB + PostgreSQL</b><small>Products, accounts, orders</small></li><li data-kind="service"><span class="kind">Service</span><b>Mailgun</b><small>Order and account email</small></li><li data-kind="hosting"><span class="kind">Hosting</span><b>Firebase + AWS</b><small>Web app and API</small></li></ol>
+              </div>
+            </article>
+            <article class="chapter" id="scraper" aria-labelledby="scraper-t">
+              <div class="ch-text">
+                <p class="ch-num"><b>08</b> of 11<span>2025, backend</span></p>
+                <h3 id="scraper-t">GitHub contribution scraper</h3>
+                <p class="ch-lede">A small API that reads anyone’s GitHub contribution calendar for a given year and returns every day as clean JSON.</p>
+                <p class="ch-detail">GitHub has no public endpoint for the calendar, so the API fetches the contributions page with axios and reads it with cheerio: the data-level of every day cell, plus the hidden screen-reader text that holds the exact count. Results stay in memory for an hour, so repeat requests come back in milliseconds. It powered the contribution grid on my previous portfolio.</p>
+                <ul class="tools" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/nodedotjs.svg)" aria-hidden="true"></span>Node.js</li><li><span class="ico" style="--icon:url(./src/icons/express.svg)" aria-hidden="true"></span>Express</li><li><span class="ico" style="--icon:url(./src/icons/axios.svg)" aria-hidden="true"></span>axios</li><li><span class="ico" style="--icon:url(./src/icons/cheerio.svg)" aria-hidden="true"></span>cheerio</li></ul>
+                <p class="links"><a href="https://github.com/ZeveNor/Scrape-Github-Contribute">Source</a></p>
+              </div>
+              <div class="ch-media"><div class="card-media plan"><canvas id="scraper-canvas" width="960" height="400" role="img" aria-label="Animation: a GitHub contribution calendar is read column by column while the API streams the days out as JSON, then answers a repeat request from cache"></canvas></div></div>
+              <div class="ch-flow">
+                <p class="flow-label">How it fits together</p>
+                <ol class="flow"><li data-kind="client"><span class="kind">Client</span><b>Any website</b><small>Asks for a user and a year</small></li><li data-kind="backend"><span class="kind">Backend</span><b>Express API</b><small>GET /contributions</small></li><li data-kind="database"><span class="kind">Database</span><b>Memory cache</b><small>Keeps each answer for 1 hour</small></li><li data-kind="service"><span class="kind">Service</span><b>axios</b><small>Fetches the contributions page</small></li><li data-kind="service"><span class="kind">Service</span><b>cheerio</b><small>Reads day cells and hidden counts</small></li><li data-kind="output"><span class="kind">Output</span><b>JSON</b><small>Every day with its count and level</small></li></ol>
+              </div>
+            </article>
+            <article class="chapter" id="promptpay" aria-labelledby="promptpay-t">
+              <div class="ch-text">
+                <p class="ch-num"><b>09</b> of 11<span>2024, tool</span></p>
+                <h3 id="promptpay-t">PromptPay QR in one tap</h3>
+                <p class="ch-lede">An iOS Shortcut that turns an amount into a PromptPay QR code, free to host and always up.</p>
+                <p class="ch-detail">There’s no server at all. The Shortcut opens a GitHub Pages URL with the number and amount, and the page builds the Thai QR payload in the browser: EMVCo fields plus a CRC16 checksum. You can try the same engine in the Lab below.</p>
+                <ul class="tools" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/javascript.svg)" aria-hidden="true"></span>JavaScript</li><li><span class="ico" style="--icon:url(./src/icons/githubpages.svg)" aria-hidden="true"></span>GitHub Pages</li><li><span class="ico txt" aria-hidden="true">iOS</span>Shortcuts</li></ul>
+                <p class="links"><a href="https://www.icloud.com/shortcuts/878d86d65de445b49c65242677b55b1d">Add the Shortcut</a> <a href="https://github.com/ZeveNor/Shortcut-Utilities">Source</a> <a href="#lab">Make a QR</a></p>
+              </div>
+              <div class="ch-media "><div class="card-media tilt duo">
+            <iframe src="https://www.youtube-nocookie.com/embed/lnCDIHNKV3U" title="Making a PromptPay QR from an iPhone Shortcut" loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <img src="./src/work/shortcut.png" alt="iOS Shortcut that asks for an amount and shows a PromptPay QR" loading="lazy">
+          </div></div>
+              <div class="ch-flow">
+                <p class="flow-label">How it fits together</p>
+                <ol class="flow"><li data-kind="client"><span class="kind">Client</span><b>iPhone Shortcut</b><small>Asks for the amount</small></li><li data-kind="hosting"><span class="kind">Hosting</span><b>GitHub Pages</b><small>Number and amount in the URL</small></li><li data-kind="frontend"><span class="kind">Frontend</span><b>JavaScript</b><small>Builds the EMVCo payload and CRC16</small></li><li data-kind="output"><span class="kind">Output</span><b>QR code</b><small>Payer scans with any bank app</small></li></ol>
+              </div>
+            </article>
+            <article class="chapter" id="servers" aria-labelledby="servers-t">
+              <div class="ch-text">
+                <p class="ch-num"><b>10</b> of 11<span>Since 2020</span></p>
+                <h3 id="servers-t">Game servers and community</h3>
+                <p class="ch-lede">Where I learned Linux, networking and keeping things running: Minecraft, FiveM and Conan Exiles servers for a large gaming community.</p>
+                <p class="ch-detail">I set up and looked after the servers, wrote scripts for an unofficial FiveM server and ran modded Minecraft. Discord bots let the community check status and moderators manage servers from chat, with a web dashboard to configure and monitor them.</p>
+                <ul class="tools" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/linux.svg)" aria-hidden="true"></span>Linux</li><li><span class="ico" style="--icon:url(./src/icons/ubuntu.svg)" aria-hidden="true"></span>Ubuntu</li><li><span class="ico" style="--icon:url(./src/icons/fivem.svg)" aria-hidden="true"></span>FiveM</li><li><span class="ico txt" aria-hidden="true">MC</span>Minecraft</li><li><span class="ico txt" aria-hidden="true">CE</span>Conan Exiles</li><li><span class="ico" style="--icon:url(./src/icons/discorddotjs.svg)" aria-hidden="true"></span>discord.js</li><li><span class="ico" style="--icon:url(./src/icons/mongodb.svg)" aria-hidden="true"></span>MongoDB</li><li><span class="ico" style="--icon:url(./src/icons/discord.svg)" aria-hidden="true"></span>Discord</li></ul>
+                
+              </div>
+              <div class="ch-media"><div class="card-media plan"><canvas id="servers-canvas" width="960" height="400" role="img" aria-label="Animation: a server console streams log lines while live player counts move on three game servers"></canvas></div></div>
+              <div class="ch-flow">
+                <p class="flow-label">How it fits together</p>
+                <ol class="flow"><li data-kind="client"><span class="kind">Client</span><b>Players</b><small>Join from the game client</small></li><li data-kind="service"><span class="kind">Service</span><b>Game servers</b><small>Minecraft, FiveM, Conan Exiles on Linux</small></li><li data-kind="backend"><span class="kind">Backend</span><b>Discord bot</b><small>Status, restarts and moderation from chat</small></li><li data-kind="database"><span class="kind">Database</span><b>MongoDB</b><small>Settings and members</small></li><li data-kind="frontend"><span class="kind">Frontend</span><b>Web dashboard</b><small>Configure and monitor everything</small></li></ol>
+              </div>
+            </article>
+            <article class="chapter" id="discord" aria-labelledby="discord-t">
+              <div class="ch-text">
+                <p class="ch-num"><b>11</b> of 11<span>2021, bot</span></p>
+                <h3 id="discord-t">Discord bot that runs a server</h3>
+                <p class="ch-lede">Room management, music streaming, file storage, task tracking and to-do lists, all from chat commands.</p>
+                <p class="ch-detail">Where it started. A discord.js bot with its own command handler, backed by MongoDB, later joined by a web dashboard to configure and monitor it. Scroll the screenshots sideways.</p>
+                <ul class="tools" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/nodedotjs.svg)" aria-hidden="true"></span>Node.js</li><li><span class="ico" style="--icon:url(./src/icons/discorddotjs.svg)" aria-hidden="true"></span>discord.js</li><li><span class="ico" style="--icon:url(./src/icons/mongodb.svg)" aria-hidden="true"></span>MongoDB</li><li><span class="ico" style="--icon:url(./src/icons/discord.svg)" aria-hidden="true"></span>Discord</li></ul>
+                
+              </div>
+              <div class="ch-media "><div class="card-media">
+            <div class="strip" tabindex="0" aria-label="Discord bot screenshots, scroll sideways">
+              <img src="./src/work/disimg.png" alt="Discord bot overview" loading="lazy">
+              <img src="./src/discord/2.png" alt="Discord bot screenshot 1" loading="lazy">
+              <img src="./src/discord/3.png" alt="Discord bot screenshot 2" loading="lazy">
+              <img src="./src/discord/4.png" alt="Discord bot screenshot 3" loading="lazy">
+              <img src="./src/discord/5.png" alt="Discord bot screenshot 4" loading="lazy">
+            </div>
+          </div></div>
+              <div class="ch-flow">
+                <p class="flow-label">How it fits together</p>
+                <ol class="flow"><li data-kind="client"><span class="kind">Client</span><b>Discord</b><small>Members type commands</small></li><li data-kind="backend"><span class="kind">Backend</span><b>discord.js bot</b><small>Command handler, music, rooms, files</small></li><li data-kind="database"><span class="kind">Database</span><b>MongoDB</b><small>Tasks, to-dos, settings</small></li></ol>
+              </div>
+            </article>
+          </div>
+          <nav class="story-nav" aria-label="Projects">
+            <div class="story-bar"><span></span></div>
+            <ol><li><a href="#flune">Flune</a></li><li><a href="#plan">Floor plan lot reader</a></li><li><a href="#eightycctv">EightyCCTV</a></li><li><a href="#flappy">Flappy Bird that teaches itself</a></li><li><a href="#pharmacy">Pharmacy stock forecast</a></li><li><a href="#unicow">Unicow, class attendance</a></li><li><a href="#shop">Digital goods shop</a></li><li><a href="#scraper">GitHub contribution scraper</a></li><li><a href="#promptpay">PromptPay QR in one tap</a></li><li><a href="#servers">Game servers and community</a></li><li><a href="#discord">Discord bot that runs a server</a></li></ol>
+          </nav>
         </div>
       </div>
-    </div>
-  </div>
 
-  <div class="bg" style="background-color: rgb(66, 20, 49);">
-    <div class=" d-flex justify-content-center align-items-center flex-column" style="height: 90vh; color: white;">
-      <h1 class="title">Welcome to my Portfolio</h1><br/> 
-      <h4 class="mid-title">Web Developer / Mobile App Developer / Backend Developer</h4> 
-    </div> 
-    <div style="color: white; text-align: center; margin-bottom: 5px;"> 
-      Scroll down to see more
-    </div>
-    <div class="d-flex justify-content-center align-items-center" >
-      <a href='#first-content' style="cursor: crosshair;">
-        <box-icon  name='chevrons-down' animation='fade-down' color='#ffffff'></box-icon>
-      </a>
-    </div> 
-  </div> 
-
-  <section id="first-content">
-    <!-- <div style="background-color: rgb(13, 6, 20); background-image: url('./src/work/bgimgsection.png'); background-repeat: repeat-x;" class="d-flex justify-content-center align-items-center"> -->
-    <div style="background-color: rgb(13, 6, 20); background-image: url('https://firebasestorage.googleapis.com/v0/b/storage-image-779ac.appspot.com/o/Landing%2Fbgimgsection.png?alt=media'); background-repeat: repeat-x;" class="d-flex justify-content-center align-items-center">
-      <div class="my-5 text-white d-flex flex-xxl-row flex-column" style="width: 80vw;"> 
-        <div class="mx-0 mx-sm-0 "> 
-          <p>  
-            <span class="hello">Good Morning!</span> <span class="after-hello">My name is <span class="zev">ZEV . .</span></span><br/>
-            <!-- <div class="blob-container mb-5 mt-5 d-flex flex-row">
-              <div class='box'></div>
-              <div class="" style=" height: 350px; display: flex; align-items: end;">
-                <div class="little-box"></div>
-              </div>
-            </div> -->
-            <div class="outline-block-hello mb-5 ">    
-              <div class="intro-text">
-                I think I'm nearly close to be a Junior developer . . .<br/>
-                . . . Working as a developer </span><span class="num-5">for 5 years.</span>
-                <span class="blink">|</span>
-                <span class="dream"> 
-                  <hr/> 
-                  My dream is to open a company & develop a projects as a part-time work.
-                </span><br/>
-              </div>
-            </div>
-            <div class="contri-block d-flex flex-column" style="width: 100%;">
-              <div class="d-flex outside-button-days-group" style="width: 100%;"> 
-                <div class="button-days-group">
-                  <button id="days-2020" type="button" class="btn btn-dark" style="border-radius: 10px 0 0 0;">2020</button>
-                  <button id="days-2021" type="button" class="btn btn-dark">2021</button>
-                  <button id="days-2022" type="button" class="btn btn-dark">2022</button>
-                  <button id="days-2023" type="button" class="btn btn-dark">2023</button>
-                  <button id="days-2024" type="button" class="btn btn-dark">2024</button>
-                  <button id="days-2025" type="button" class="btn btn-dark" style="border-radius: 0 10px 0 0;">2025</button>
-                </div> 
-              </div>
-              <div class="d-flex flex-row days-block" style="height: fit-content;">
-                <div class="d-flex flex-column days-space" style="margin-bottom: 0;">
-                  <p class="days-text">SUN</p>
-                  <p class="days-text">&nbsp;</p> 
-                  <p class="days-text">&nbsp;</p>
-                  <p class="days-text">WED</p>
-                  <p class="days-text">&nbsp;</p>
-                  <p class="days-text">&nbsp;</p>
-                  <p class="days-text" >SAT</p>
-                </div>
-                <div class="days" id="contribution-grid"></div>
-              </div>
-              <div class="d-flex justify-content-end days-name">
-                <div class="name-days d-flex align-items-center">
-                  <p class="days-text" style="margin-right: 5px;">LOW</p>
-                  <div class="day inactive"></div>
-                  <div class="day active-3"></div>
-                  <div class="day active-2"></div>
-                  <div class="day active-1"></div>
-                  <p class="days-text" style="margin-left: 5px;">HIGH</p>
-                </div>
-              </div>
-            </div>
-            <script>
-              function formatDate(date) {
-                  const options = { month: 'short', day: 'numeric' };
-                  return date.toLocaleDateString('en-US', options);
-                }
-
-                $(document).ready(function () {
-                  $('#contribution-grid').empty();
-                  getScrape(2025);
-                });
-
-                $('#days-2020').click(function () {
-                  $('#contribution-grid').empty();
-                  getScrape(2020);
-                })
-                $('#days-2021').click(function () {
-                  $('#contribution-grid').empty();
-                  getScrape(2021);
-                })
-                $('#days-2022').click(function () {
-                  $('#contribution-grid').empty();
-                  getScrape(2022);
-                })
-                $('#days-2023').click(function () {
-                  $('#contribution-grid').empty();
-                  getScrape(2023);
-                })
-                $('#days-2024').click(function () {
-                  $('#contribution-grid').empty();
-                  getScrape(2024);
-                })
-                $('#days-2025').click(function () {
-                  $('#contribution-grid').empty();
-                  getScrape(2025);
-                })
-
-                function getScrape(yearInput) {
-                  let year = yearInput ? yearInput : 2025
-
-                  fetch(`https://afb6-52-65-174-177.ngrok-free.app/contributions?username=ZeveNor&year=${year}`, {
-                    headers: {
-                      'ngrok-skip-browser-warning': 'true'
-                    }
-                  })
-                    .then(response => response.json())
-                    .then(res => {
-                      const contributionGrid = document.getElementById('contribution-grid');
-                      const data = res.daily_contributions;
-
-                      data.forEach(item => {
-                        item.date = new Date(item.date);
-                      });
-
-                      const rearrangeDates = (data) => {
-
-                        let arranged = [];
-                        let mon = [];
-                        let tue = [];
-                        let wed = [];
-                        let thu = [];
-                        let fri = [];
-                        let sat = [];
-                        let sun = [];
-
-                        let dayFinder = 0;
-
-                        let startChecker = false;
-                        let count = 0;
-
-                        let oldyear = year - 1;
-                        let nextyear = year + 1;
-                        let startDate = new Date(`${year}-01-01`).getDay();
-                        if (data.length <= 365) {
-                          if (startDate == 0) {
-                            data.push({ "date": `${nextyear}-1-1`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-2`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-3`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-4`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-5`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-5`, "dataLevel": 99, "amount": 99 })
-                          }
-                          else if (startDate == 1) {
-                            data.push({ "date": `${nextyear}-1-1`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-2`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-3`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-4`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-5`, "dataLevel": 99, "amount": 99 })
-                          }
-                          else if (startDate == 2) {
-                            data.push({ "date": `${nextyear}-1-1`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-2`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-3`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-4`, "dataLevel": 99, "amount": 99 })
-                          }
-                          else if (startDate == 3) {
-                            data.push({ "date": `${nextyear}-1-1`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-2`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-3`, "dataLevel": 99, "amount": 99 })
-                          }
-                          else if (startDate == 4) {
-                            data.push({ "date": `${nextyear}-1-2`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-1`, "dataLevel": 99, "amount": 99 })
-                          }
-                          else if (startDate == 5) {
-                            data.push({ "date": `${nextyear}-1-1`, "dataLevel": 99, "amount": 99 })
-                          }
-                        }
-                        else if (data.length <= 366) {
-                          if (startDate == 0) {
-                            data.push({ "date": `${nextyear}-1-1`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-2`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-3`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-4`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-5`, "dataLevel": 99, "amount": 99 })
-                          }
-                          else if (startDate == 1) {
-                            data.push({ "date": `${nextyear}-1-1`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-2`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-3`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-4`, "dataLevel": 99, "amount": 99 })
-                          }
-                          else if (startDate == 2) {
-                            data.push({ "date": `${nextyear}-1-1`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-2`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-3`, "dataLevel": 99, "amount": 99 })
-                          }
-                          else if (startDate == 3) {
-                            data.push({ "date": `${nextyear}-1-1`, "dataLevel": 99, "amount": 99 })
-                            data.push({ "date": `${nextyear}-1-2`, "dataLevel": 99, "amount": 99 })
-                          }
-                          else if (startDate == 4) {
-                            data.push({ "date": `${nextyear}-1-1`, "dataLevel": 99, "amount": 99 })
-                          }
-                        }
-
-                        for (i = 0; i <= 371; i++) {
-                          if (count <= data.length - 1) {
-                            dayFinder = new Date(data[count].date).getDay();
-                            startDay = new Date(`${year}-01-01`).getDay();
-                          }
-
-                          if (startChecker == false) {
-                            if (startDay == 0) {
-                              sun.push(data[count]);
-                            }
-                            else if (startDay == 1) {
-                              sun.push({ "date": `${oldyear}-12-31`, "dataLevel": 99, "amount": 99 })
-                              mon.push(data[count]);
-                            }
-                            else if (startDay == 2) {
-                              sun.push({ "date": `${oldyear}-12-30`, "dataLevel": 99, "amount": 99 })
-                              mon.push({ "date": `${oldyear}-12-31`, "dataLevel": 99, "amount": 99 })
-                              tue.push(data[count]);
-                            }
-                            else if (startDay == 3) {
-                              sun.push({ "date": `${oldyear}-12-29`, "dataLevel": 99, "amount": 99 })
-                              mon.push({ "date": `${oldyear}-12-30`, "dataLevel": 99, "amount": 99 })
-                              tue.push({ "date": `${oldyear}-12-31`, "dataLevel": 99, "amount": 99 })
-                              wed.push(data[count]);
-                            }
-                            else if (startDay == 4) {
-                              sun.push({ "date": `${oldyear}-12-28`, "dataLevel": 99, "amount": 99 })
-                              mon.push({ "date": `${oldyear}-12-29`, "dataLevel": 99, "amount": 99 })
-                              tue.push({ "date": `${oldyear}-12-30`, "dataLevel": 99, "amount": 99 })
-                              wed.push({ "date": `${oldyear}-12-31`, "dataLevel": 99, "amount": 99 })
-                              thu.push(data[count]);
-                            }
-                            else if (startDay == 5) {
-                              sun.push({ "date": `${oldyear}-12-27`, "dataLevel": 99, "amount": 99 })
-                              mon.push({ "date": `${oldyear}-12-28`, "dataLevel": 99, "amount": 99 })
-                              tue.push({ "date": `${oldyear}-12-29`, "dataLevel": 99, "amount": 99 })
-                              wed.push({ "date": `${oldyear}-12-30`, "dataLevel": 99, "amount": 99 })
-                              thu.push({ "date": `${oldyear}-12-31`, "dataLevel": 99, "amount": 99 })
-                              fri.push(data[count]);
-                            }
-                            else if (startDay == 6) {
-                              sun.push({ "date": `${oldyear}-12-26`, "dataLevel": 99, "amount": 99 })
-                              mon.push({ "date": `${oldyear}-12-27`, "dataLevel": 99, "amount": 99 })
-                              tue.push({ "date": `${oldyear}-12-28`, "dataLevel": 99, "amount": 99 })
-                              wed.push({ "date": `${oldyear}-12-29`, "dataLevel": 99, "amount": 99 })
-                              thu.push({ "date": `${oldyear}-12-30`, "dataLevel": 99, "amount": 99 })
-                              fri.push({ "date": `${oldyear}-12-31`, "dataLevel": 99, "amount": 99 })
-                              sat.push(data[count]);
-                            }
-                            startChecker = true;
-                          }
-                          else {
-                            if (dayFinder == 0) {
-                              sun.push(data[count]);
-                            }
-                            else if (dayFinder == 1) {
-                              mon.push(data[count]);
-                            }
-                            else if (dayFinder == 2) {
-                              tue.push(data[count]);
-                            }
-                            else if (dayFinder == 3) {
-                              wed.push(data[count]);
-                            }
-                            else if (dayFinder == 4) {
-                              thu.push(data[count]);
-                            }
-                            else if (dayFinder == 5) {
-                              fri.push(data[count]);
-                            }
-                            else if (dayFinder == 6) {
-                              sat.push(data[count]);
-                            }
-                          }
-                          count++;
-                        }
-                        arranged = sun.concat(mon, tue, wed, thu, fri, sat);
-                        return arranged;
-                      };
-
-                      rearrangeDates(data).forEach(contribution => {
-                        const dayElement = document.createElement('div');
-                        dayElement.classList.add('day');
-
-                        let levelClass = 'inactive';
-                        let contributionText = 'No Contribution';
-
-                        const dateText = contribution.date;
-
-                        if (contribution.amount === 99) {
-                          levelClass = 'none';
-                        }
-                        else if (contribution.amount === 10) {
-                          levelClass = 'active-1';
-                          contributionText = `${contribution.amount} Contribution(s)`;
-                          dayElement.setAttribute('title', `${contributionText} on ${formatDate(dateText)}`);
-                          new bootstrap.Tooltip(dayElement);
-                        }
-                        else if (contribution.amount >= 5) {
-                          levelClass = 'active-2';
-                          contributionText = `${contribution.amount} Contribution(s)`;
-                          dayElement.setAttribute('title', `${contributionText} on ${formatDate(dateText)}`);
-                          new bootstrap.Tooltip(dayElement);
-                        }
-                        else if (contribution.amount > 0) {
-                          levelClass = 'active-3';
-                          contributionText = `${contribution.amount} Contribution(s)`;
-                          dayElement.setAttribute('title', `${contributionText} on ${formatDate(dateText)}`);
-                          new bootstrap.Tooltip(dayElement);
-                        }
-                        else if (contribution.amount === 0) {
-                          levelClass = 'inactive';
-                          dayElement.setAttribute('title', `No Contributions on ${formatDate(dateText)}`);
-                          new bootstrap.Tooltip(dayElement);
-                        }
-
-                        dayElement.classList.add(levelClass);
-
-                        contributionGrid.appendChild(dayElement);
-                      });
-
-                    }
-                    )
-                }
-            </script>
-            <!-- <script src="https://firebasestorage.googleapis.com/v0/b/storage-image-779ac.appspot.com/o/Landing%2FscraperCon.js?alt=media"></script>  -->
-          </p> 
-          <span class="hello" id="avp">
-            <span class="after-hello">Available Project</span><br/>
-          </span>
-          <p style="color: rgba(254, 252, 252, 0.615); font-size: 13px;">[Tips] Hold & Drag to swap</p>
-
-          <div class="container-swap gap-3 d-flex flex-column" data-swapy> 
-            <div data-swapy-slot="a">
-              <div class="outline-block" data-swapy-item="a">
-                <div class="intro-text" >
-                  <div class="d-flex flex-row justify-content-between">
-                    <a href="https://github.com/ZeveNor/Shortcut-Utilities">
-                      <p>Shortcut-Utilities</p>
-                    </a>
-                    <a href='https://github.com/ZeveNor/Shortcut-Utilities'><box-icon type='logo' name='github'
-                        color='#ffffff'></box-icon></a>
-                  </div>
-                  <div style="font-size: 14px; " class="d-flex justify-content-between">
-                    <p style="margin: 0; margin-bottom: 5px;">Last 50 days</p>
-                    <p style="margin: 0;">Now</p>
-                  </div>
-                  <div class="status-timeline" id="timeline"></div>
-                  <div class="d-flex flex-row justify-content-between">
-                    <a href="https://zevenor.github.io/Shortcut-Utilities/?Destnation=0909845370">
-                      <p style="margin: 0 !important; font-size: 12px;">View website</p>
-                    </a>
-                    <img height="22"
-                      src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FZeveNor&amp;label=VISITOR%20TOTAL&amp;labelColor=%23000000&amp;countColor=%23dce775">
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div data-swapy-slot="b">
-              <div class="outline-block" data-swapy-item="b">
-                <div class="intro-text" >
-                  <div class="d-flex flex-row justify-content-between">
-                    <a href="https://github.com/ZeveNor/flappy-bird">
-                      <p>flappy-bird with Neural Network </p>
-                    </a>
-                    <a href='https://github.com/ZeveNor/flappy-bird'><box-icon type='logo' name='github'
-                        color='#ffffff'></box-icon></a>
-                  </div>
-                  <div style="font-size: 14px;" class="d-flex justify-content-between">
-                    <p style="margin: 0; margin-bottom: 5px;">Last 50 days</p>
-                    <p style="margin: 0;">Now</p>
-                  </div>
-                  <div class="status-timeline" id="timeline-flappy-bird"></div>
-                  <div class="d-flex flex-row justify-content-between">
-                    <a href="https://zevenor.github.io/flappy-bird">
-                      <p style="margin: 0 !important; font-size: 12px;">View website</p>
-                    </a>
-                    <img height="22"
-                      src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FZeveNorss&amp;label=VISITOR%20TOTAL&amp;labelColor=%23000000&amp;countColor=%23dce775">
-                  </div>
-                </div> 
-              </div>
-            </div>
-            <div data-swapy-slot="c">
-              <div class="outline-block" data-swapy-item="c">
-                <div class="intro-text">
-                  <div class="d-flex flex-row justify-content-between">
-                    <a href="https://github.com/ZeveNor/Scrape-Github-Contribute">
-                      <p>Github Contributions Scraper [Backend]</p>
-                    </a>
-                    <a href='https://github.com/ZeveNor/Scrape-Github-Contribute'><box-icon type='logo' name='github'
-                        color='#ffffff'></box-icon></a>
-                  </div>
-                  <div style="font-size: 14px;" class="d-flex justify-content-between">
-                    <p style="margin: 0; margin-bottom: 5px;">Last 50 days</p>
-                    <p style="margin: 0;">Now</p>
-                  </div>
-                  <div class="status-timeline" id="timeline-Scraper"></div> 
-                  <div class="d-flex flex-row justify-content-between">
-                    <a href="" style="cursor: default;"> 
-                      <p style="color: rgb(116, 115, 114); margin: 0 !important; font-size: 12px;">View website</p>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <script>
-              document.addEventListener("DOMContentLoaded", function () {
-                  const timelineElement = document.getElementById("timeline-Scraper");
-                  timelineElement.innerHTML = "";
-                  const container = document.createElement("div");
-                  container.className = "status-squares d-flex flex-row-reverse";
-
-                  const today = new Date();
-                  today.setHours(0, 0, 0, 0);
-
-                  for (let i = 0; i < 50; i++) {
-                    const date = new Date(today);
-                    date.setDate(date.getDate() - i);
-                    const dateString = date.toISOString().split("T")[0];
-
-                    const statusSquare = document.createElement("div");
-                    statusSquare.className = "status-square";
-
-                    const isUp = Math.random() > 0;
-
-                    statusSquare.classList.add(isUp ? "bg-green" : "bg-red");
-                    statusSquare.setAttribute("title", `${date.toLocaleDateString()}: ${isUp ? 'Operational' : 'Down'}`);
-
-                    container.appendChild(statusSquare);
-                  }
-
-                  timelineElement.appendChild(container);
-                });
-            </script>
-            <div class="outline-block-add mt-3 d-flex flex-column justify-content-center align-items-center">
-              <p>+</p>
-              <h6>waiting for admin to add more</h6>
-            </div>
-          </div> 
-          
-          
-        </div>
-        <div class="timeline">
-          <div class="timeline-container timeline-left">
-            <div class="timeline-content">
-              <h2>2020</h2>
-              <p>Start learning about coding.</p>
-              <hr />
-              <p>Learning Linux OS, WSL</p>
-              <hr/>
-              <p>Start scripting game server <br/>
-                - Minecraft Vanilla / Mod <br/> 
-                - Unofficial FiveM Server <br/> &nbsp;&nbsp;( Help Making Script ) <br/>
-                - Conan Exiles
-              </p>
-            </div>
-          </div>
-          <div class="timeline-container timeline-right">
-            <div class="timeline-content"> 
-              <h2>2021</h2>
-              <p>Try to make Discord bot.</p>
-              <hr/>
-              <p>Make Dashboard website for config Discord bot and monitoring.</p>
-              <hr/>
-              <div class="d-flex flex-row gap-2">
-                <box-icon size="sm" name='discord-alt' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='python' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='javascript' type='logo' color='#ffffff'></box-icon> 
-                <box-icon name='mongodb' type='logo' color='#ffffff'></box-icon>
-              </div>
-            </div>
-          </div> 
-          <div class="timeline-container timeline-left">
-            <div class="timeline-content">
-              <h2>2022</h2> 
-              <p>Start working as outsource. Start from Frontend.</p>
-              <hr/>
-              <p>Learning Github , Jira , Figma </p>
-              <hr/>
-              <div class="d-flex flex-row gap-2">
-                <box-icon name='java' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='react' type='logo' color='#ffffff'></box-icon> 
-                <box-icon name='html5' type='logo' color='#ffffff'></box-icon> 
-                <box-icon name='javascript' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='typescript' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='firebase' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='github' type='logo' color='#ffffff'></box-icon>
-              </div> 
-            </div>
-          </div>
-          <div class="timeline-container timeline-right">
-            <div class="timeline-content"> 
-              <h2>2023</h2>
-              <p>Start learning backend and transitioned to the backend side</p>
-              <hr/>
-              <p>Left form being outsource around middle of the year.</p>
-              <hr/>
-              <div class="d-flex flex-row gap-2"> 
-                <box-icon name='go-lang' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='python' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='postgresql' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='javascript' type='logo' color='#ffffff'></box-icon>
-              </div>
-            </div>
-          </div>
-          <div class="timeline-container timeline-left">
-            <div class="timeline-content">
-              <h2>2024</h2>
-              <p>Start making my own Dashboard.</p>
-              <hr/>
-              <p>Learning to make AI Model.</p>
-              <hr />
-              <div class="d-flex flex-row gap-2">
-                <box-icon name='python' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='javascript' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='mongodb' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='postgresql' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='heroku' type='logo' color='#ffffff'></box-icon>
-              </div>
-            </div>
-          </div>
-          <div class="timeline-container timeline-right">
-            <div class="timeline-content">
-              <h2>2025</h2>
-              <p>Flappy Bird projects using Neural Network.</p>
-              <hr/>
-              <p>LSTM Project for predict drugs stocking. using in pharmacy.</p>
-              <hr/> 
-              <p>Making Project Deep learning
-                 <br/>- car parking system 
-                 <br/>- car license plate detection 
-                <br/>using deep learning YOLO and CNN</p>
-              <hr/>
-              <div class="d-flex flex-row gap-2">
-                <box-icon name='python' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='javascript' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='mongodb' type='logo' color='#ffffff'></box-icon>
-                <box-icon name='aws' type='logo' color='#ffffff'></box-icon>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div> 
-    </div> 
-  </section>
-  <!-- <section id="gallery" class="pt-5" style="background:url('./src/work/bgwork.png'); 
-  background-color: #18181b; background-repeat: no-repeat;">  -->
-  <section id="gallery" class="pt-5" style="background:url('https://firebasestorage.googleapis.com/v0/b/storage-image-779ac.appspot.com/o/Landing%2Fbgwork.png?alt=media'); 
-    background-color: #18181b; background-repeat: no-repeat;">
-    <div id="start" class="text-group-container">
-      <div>
-        <ul class="text-group"> 
-          <li class="text-container neon-container">
-            <h1 class="neon-text">PROJECT</h1>
-            <h2 style=" color: transparent; -webkit-text-stroke: 0.3px #ffffff; ">WEB DEVELOPMENT</h2>
-            <h4>MADE BY ME</h4> 
-          </li>
-          <li class="text-container neon-container">
-            <h1 class="neon-text">WORK</h1>
-            <h2 style=" color: transparent; -webkit-text-stroke: 0.3px #ffffff; ">BACKEND DEVELOPMENT</h2>
-          </li>
+      <div class="more">
+        <h3>Also on GitHub</h3>
+        <ul>
+          <li><a href="https://github.com/ZeveNor/dev-portal-core">dev-portal-core</a> A self-hosted service that deploys projects with Docker.</li>
+          <li><a href="https://github.com/ZeveNor/Scrape-Github-Contribute">Scrape-Github-Contribute</a> A scraper for GitHub contribution graphs.</li>
+          <li><a href="https://github.com/ZeveNor/StaticWebQrcodePayTH">StaticWebQrcodePayTH</a> The PromptPay QR API behind the Shortcut.</li>
         </ul>
       </div>
-    </div>
-  </section>
-  <script type="module">
-    import { animate, scroll } from "https://cdn.jsdelivr.net/npm/motion@12.6.0/+esm"
+    </section>
 
-    const item = document.querySelectorAll(".text-container")
-
-    scroll(
-      animate(".text-group", {
-        transform: ["none", `translateX(-${item.length - 1}00vw)`],
-      }), 
-      { target: document.querySelector(".text-group-container") }
-    )
-    scroll(animate(".progresss", { scaleX: [0, 1] }), {
-      target: document.querySelector(".text-group-container"),
-
-    })
-  </script>
-
-  <section id="gallery">
-    <div class="img-group-container">
-      <div>
-        <ul class="img-group">
-          <li class="img-container g-box1">
-            <h1 class="head text-gradient">FLAPPY BIRD</h1>
-            <h4 class="sub-head">USING NEURAL NETWORK</h4>
-            <div class="d-flex justify-content-center align-items-center">
-              <div class="g-box">
-                <div class="g-details">
-                  <div style="box-shadow: 0 15px 35px 0 rgba(78, 235, 43, 0.586);">
-                    <h4>FLAPPY BIRD</h4>
-                    <hr />
-                    <p>This project use machine learning to learn how to get higher and higher score.
-                      I use genetic algorithm. It's supervised learning and have mutation to make
-                      next generation smarter and smarter.
-                    </p> 
-                    <p>Using JavaScript as the base and HTML and CSS for visualization.</p>
-                    <hr />
-                    <p>Ref Book: Evolutionary Algorithms and Neural Networks, Seyedali Mirjalili</p>
-                    <hr />
-                    <div class="d-flex justify-content-between align-items-center gap-2">
-                      <div class="d-flex flex-row gap-1 justify-content-center align-items-center">
-                        <i class="bi bi-filetype-js" style="font-size: 1.48rem; color: rgb(121, 237, 100);"></i>
-                        <i class="bi bi-filetype-html" style="font-size: 1.54rem; color: rgb(247, 118, 118);"></i>
-                        <i class="bi bi-filetype-css" style="font-size: 1.5rem; color: rgb(220, 218, 218);"></i>
-                      </div>
-                      <div class="d-flex flex-row gap-3">
-                        <a href='https://github.com/ZeveNor/flappy-bird' target="_blank">
-                          <button type="button" class="btn btn-outline-light d-flex align-items-center gap-2 ">
-                            <i class="bi bi-github"></i>
-                            Github
-                          </button>
-                        </a>
-                        <a href='https://zevenor.github.io/flappy-bird/' target="_blank">
-                          <button type="button" class="btn btn-outline-light d-flex align-items-center gap-2 ">
-                            <i class="bi bi-link-45deg"></i>
-                          </button>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="g-details d-flex justify-content-center align-items-center">
-                  <div style="border-radius: 20px; padding: 0; overflow: hidden; box-shadow: none;">
-                    <iframe width="600" height="400" src="https://www.youtube.com/embed/6ZmfrgC-uo8"
-                      title="Flappy Bird High score record" frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="img-container g-box1"> 
-            <h1 class="head text-gradient">E-COMMERCE</h1>
-            <h4 class="sub-head">USING NEXT.JS | MONGODB & POSTGRESQL</h4>
-            <div class="d-flex justify-content-center align-items-center">
-              <div class="g-box">
-                <div class="g-details">
-                  <div style="box-shadow: 0 15px 35px 0 rgba(209, 13, 13, 0.586);">
-                    <h4>E-COMMERCE SHOP</h4> 
-                    <hr />
-                    <p>This project is a e-commerce website that allows users to browse and purchase products online.
-                      I plan to sell products such as Account game id, Game item and other digital products.
-                    </p>
-                    <p>Frontend : Using Next.js and Tailwinds as the base and Shadcn as UI library <br/> 
-                      Backend : Using express, mongoose and postgresql <br/>
-                      Deploy : Google firebase for webapp, AWS for backend and database
-                    </p> 
-                    <hr />
-                    <div class="d-flex justify-content-between align-items-center gap-2">
-                      <div class="d-flex flex-row gap-1 justify-content-center align-items-center">
-                        <i class="bi bi-triangle-fill" style="font-size: 1.8rem; color: rgb(255, 255, 255);"></i>
-                        <box-icon name='react' type='logo' color='#faf7f7' size="md"></box-icon>
-                        <box-icon name='tailwind-css' type='logo' color='#faf7f7'  size="md"></box-icon> 
-                      </div>
-                      <div class="d-flex flex-row gap-3">
-                        <a href='https://github.com/ZeveNor/shop' target="_blank">
-                          <button type="button" class="btn btn-outline-light d-flex align-items-center gap-2 ">
-                            <i class="bi bi-github"></i>
-                            Github Frontend
-                          </button>
-                        </a>
-                        <a href='https://github.com/ZeveNor/shop-core' target="_blank">
-                          <button type="button" class="btn btn-outline-light d-flex align-items-center gap-2 ">
-                            <i class="bi bi-github"></i>
-                            Github Backend 
-                          </button>
-                        </a> 
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="g-details d-flex justify-content-center align-items-center">
-                  <div style="border-radius: 20px; padding: 0; overflow: hidden; box-shadow: none;">
-                    <!-- <img class="img-shop" src='./src/work/shop.png' alt=''/> -->
-                    <img class="img-shop" src='https://firebasestorage.googleapis.com/v0/b/storage-image-779ac.appspot.com/o/Landing%2Fshop.png?alt=media' alt='' />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="img-container g-box1" style="background: url('./src/work/shortcutlogo.png')  no-repeat center 30vh;">
-          <!-- <li class="img-container g-box1" style="background: url('https://firebasestorage.googleapis.com/v0/b/storage-image-779ac.appspot.com/o/Landing%2Fshortcutlogo.png?alt=media')  no-repeat center 30vh;"> -->
-            <h1 class="head text-gradient">QUICK PROMPTPAY QR</h1>
-            <h4 class="sub-head">USING SHORTCUT IN IOS </h4>
-            <div class="d-flex justify-content-center align-items-center">
-              <div class="g-box">
-                <div class="g-details">
-                  <div style="box-shadow: 0 15px 35px 0 rgba(142, 43, 235, 0.586);">
-                    <h4>QUICK PROMPTPAY QR</h4>
-                    <hr />
-                    <p>This project uses the Shortcuts app on iOS to help users easily interact with the web app. I converted the backend to
-                    make it compatible for deployment on GitHub Pages, allowing free and permanent use.
-                    </p> 
-                    <p>Frontend : Using JavaScript HTML and CSS for Web app. <br/>
-                      Backend : Using express as base<br/>
-                      Example : https://zevenor.github.io/StaticWebQrcodePayTH/?id=0123456789!50   
-                    </p>
-                    <hr />
-                    <div class="d-flex justify-content-between align-items-center gap-2">
-                      <div class="d-flex flex-row gap-1 justify-content-center align-items-center">
-                        <i class="bi bi-filetype-js" style="font-size: 1.48rem; color: rgb(121, 237, 100);"></i>
-                        <i class="bi bi-filetype-html" style="font-size: 1.54rem; color: rgb(247, 118, 118);"></i>
-                        <i class="bi bi-filetype-css" style="font-size: 1.5rem; color: rgb(220, 218, 218);"></i>
-                      </div>
-                      <div class="d-flex flex-row gap-3">
-                        <a href='https://github.com/ZeveNor/Shortcut-Utilities' target="_blank">
-                          <button type="button" class="btn btn-outline-light d-flex align-items-center gap-2 ">
-                            <i class="bi bi-github"></i>
-                            Github Frontend
-                          </button>
-                        </a>
-                        <a href='https://github.com/ZeveNor/StaticWebQrcodePayTH' target="_blank">
-                          <button type="button" class="btn btn-outline-light d-flex align-items-center gap-2 ">
-                            <i class="bi bi-github"></i>
-                            Github Backend
-                          </button>
-                        </a>
-                        <a href='https://www.icloud.com/shortcuts/878d86d65de445b49c65242677b55b1d' target="_blank">
-                          <button type="button" class="btn btn-outline-light d-flex align-items-center gap-2 ">
-                            <i class="bi bi-apple"></i>
-                            Try it
-                          </button>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="g-details d-flex justify-content-center align-items-center">
-                  <div class="d-flex gap-4 flex-row" style="box-shadow: none; background-color: transparent;" >
-                    <iframe width="250" height="400" src="https://www.youtube.com/embed/lnCDIHNKV3U" title="Shortcut-Utilities"
-                      frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen> 
-                    </iframe> 
-                    <img class="img-shortcut" src='https://firebasestorage.googleapis.com/v0/b/storage-image-779ac.appspot.com/o/Landing%2Fshortcut.png?alt=media' alt=''/> 
-                    <!-- <img class="img-shortcut" src='./src/work/shortcut.png' alt='' /> -->
-                </div>
-              </div>
-            </div>
-          </li> 
-          <li class="img-container g-box1">
-            <h1 class="head text-gradient">PREDICT STOCK DEMAND</h1>
-            <h4 class="sub-head">USING DEEP LEARNING 'LSTM'</h4>
-            <div class="d-flex justify-content-center align-items-center">
-              <div class="g-box">
-                <div class="g-details">
-                  <div style="box-shadow: 0 15px 35px 0 rgba(235, 43, 145, 0.586);">
-                    <h4>PREDICT STOCK DEMAND</h4>
-                    <hr />
-                    <p>This project use machine learning called LSTM to train datasets and predict the next sale.
-                      it help pharmacy to stock the drugs more accurate. using rainfall, temperature and other factors
-                      for a features. Development using anaconda and jupyter notebook.
-                    </p> 
-                    <p>Frontend : Using JavaScript, HTML and Bootstrap for Web app. <br />
-                      Backend : Using Flask Python and Postgresql <br />
-                      Deploy : Google firebase for webapp, Digitalocean for backend and database
-                    </p>
-                    <hr />
-                    <div class="d-flex justify-content-between align-items-center gap-2">
-                      <div class="d-flex flex-row gap-1 justify-content-center align-items-center">
-                        <i class="bi bi-filetype-py" style="font-size: 1.48rem; color: rgb(100, 159, 247);"></i>
-                        <i class="bi bi-filetype-js" style="font-size: 1.48rem; color: rgb(121, 237, 100);"></i>
-                        <i class="bi bi-filetype-html" style="font-size: 1.54rem; color: rgb(247, 118, 118);"></i>
-                        <i class="bi bi-filetype-css" style="font-size: 1.5rem; color: rgb(220, 218, 218);"></i>
-                      </div>
-                      <div class="d-flex flex-row gap-3">
-                        <a href='https://github.com/ZeveNor/Phamacy-Predict' target="_blank">
-                          <button type="button" class="btn btn-outline-light d-flex align-items-center gap-2 ">
-                            <i class="bi bi-github"></i>
-                            Github Frontend
-                          </button>
-                        </a>
-                        <a href='https://github.com/ZeveNor/Phamacy-Predict-Core' target="_blank">
-                          <button type="button" class="btn btn-outline-light d-flex align-items-center gap-2 ">
-                            <i class="bi bi-github"></i>
-                            Github Backend
-                          </button>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="g-details d-flex justify-content-center align-items-center">
-                  <div style="border-radius: 20px; padding: 0; overflow: hidden; box-shadow: none;">
-                    <!-- <img class="img-shop" src='./src/work/predictdetail.png' alt='' /> -->
-                    <img class="img-shop" src='https://firebasestorage.googleapis.com/v0/b/storage-image-779ac.appspot.com/o/Landing%2Fpredictdetail.png?alt=media' alt='' />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-          
-          <li class="img-container g-box1">
-            <h1 class="head text-gradient">DISCORD BOT</h1>
-            <h4 class="sub-head">USING NODEJS & MONGODB</h4>
-            <div class="d-flex justify-content-center align-items-center">
-              <div class="g-box">
-                <div class="g-details">
-                  <div style="box-shadow: 0 15px 35px 0 rgba(20, 226, 233, 0.586);">
-                    <h4>DISCORD BOT</h4>
-                    <hr />
-                    <p>This project use nodejs to develop bot to use in discord.
-                      I developed many features such as Room management, Streaming music,
-                      File management, Work management, TodoList and much more.
-                    </p>
-                    <p>Using Nodejs as base and MongoDB as database <br/>
-                      Platform : Discord 
-                    </p>
-                    <hr />
-                    <div class="d-flex justify-content-between align-items-center gap-2">
-                      <div class="d-flex flex-row gap-1 justify-content-center align-items-center">
-                        <box-icon name='nodejs' type='logo' color='#faf7f7' size="md"></box-icon> 
-                        <box-icon name='mongodb' type='logo' color='#faf7f7' size="md"></box-icon> 
-                      </div>
-                      <div class="d-flex flex-row gap-3">
-                        <button type="button" disabled class="btn btn-outline-light d-flex align-items-center gap-2 ">
-                            Click image to see more
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="g-details d-flex justify-content-center align-items-center">
-                  <div style="border-radius: 20px; padding: 0; overflow: hidden; box-shadow: none;">
-                    <!-- <img class="img-shop" data-bs-toggle="modal" data-bs-target="#exampleModal" src='./src/work/disimg.png' alt='' />  -->
-                    <img class="img-shop" data-bs-toggle="modal" data-bs-target="#exampleModal" src='https://firebasestorage.googleapis.com/v0/b/storage-image-779ac.appspot.com/o/Landing%2Fdisimg.png?alt=media' alt='' />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ul>
-      </div> 
-    </div>
-    <div class="progresss-bar" role="progressbar"></div> 
-    <div class="d-flex justify-content-center align-items-center flex-column" style="height: 100vh; background-color: #18181b;">
-      <h1 class="neon-text mb-5">And much more</h1>  
-      <h2 style="color: rgba(255, 255, 255, 0.806);">To hire me, please contact me via email.</h2>  
-      <h3 style="color: rgba(255, 255, 255, 0.806);">zeven@flune.xyz</h3>  
-    </div>
-    
-    <div class="modal fade" id="exampleModal" tabindex="-1"  aria-labelledby="exampleModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-xl modal-dialog-centered" > 
-        <div class="modal-content" style="background-color: #18181b !important;">
-          <div class="modal-header d-flex justify-content-center text-white  pt-3" style="border: transparent;">
-            <h1 class="modal-title fs-5" id="exampleModalLabel"> 
-              < Use scroll mouse or swipe > 
-            </h1>
+    <!-- ===================== SERVICES ===================== -->
+    <section id="services" class="services">
+      <div class="section-head">
+        <h2 class="section-title">Work with me</h2>
+        <p class="section-lede">What I can build for you, from a single fix to a whole system. Tell me what you need and I’ll reply with a price.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc main">
+          <p class="svc-label">Main service</p>
+          <h3>Web apps and systems, end to end</h3>
+          <p>Design to launch: the screens people use, the API and database behind them, sign-in, payments and hosting. Built to keep running after handover.</p>
+          <div class="svc-shots" id="svc-deck" aria-hidden="true">
+            <img src="./src/showcase/s1-coffee.jpg" alt="" loading="lazy">
+            <img src="./src/showcase/work-flune-donate.jpg" alt="" loading="lazy">
+            <img src="./src/showcase/s2-skincare.jpg" alt="" loading="lazy">
+            <img src="./src/showcase/work-unicow.jpg" alt="" loading="lazy">
+            <img src="./src/showcase/s3-ceramics.jpg" alt="" loading="lazy">
+            <img src="./src/showcase/work-shop.jpg" alt="" loading="lazy">
+            <img src="./src/showcase/s4-candles.jpg" alt="" loading="lazy">
+            <img src="./src/showcase/work-predictdetail.jpg" alt="" loading="lazy">
+            <img src="./src/showcase/s5-tea.jpg" alt="" loading="lazy">
+            <img src="./src/showcase/work-shortcut.jpg" alt="" loading="lazy">
+            <img src="./src/showcase/s6-apparel.jpg" alt="" loading="lazy">
+            <img src="./src/showcase/work-travel.jpg" alt="" loading="lazy">
           </div>
-          <script type="module">
-            import Swiper from 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.mjs';
-
-            const swiper = new Swiper('.containers', {
-              mousewheel: true,
-              loop: true,
-              centeredSlides: true, 
-              pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-              },
-            });
-          </script> 
-          <div class="modal-body d-flex justify-content-center align-items-center" style="overflow-x: hidden;">
-            <div class="containers container">
-              <ul class="swiper-wrapper">
-                <!-- <li class="swiper-slide"> 
-                  <img src="./src/discord/2.png" /> 
-                </li>
-                <li class="swiper-slide">
-                  <img src="./src/discord/3.png" />
-                </li>
-                <li class="swiper-slide">
-                  <img src="./src/discord/4.png" />
-                </li>
-                <li class="swiper-slide">
-                  <img src="./src/discord/5.png" />
-                </li> -->
-                <li class="swiper-slide">
-                  <img src="https://firebasestorage.googleapis.com/v0/b/storage-image-779ac.appspot.com/o/Landing%2F2.png?alt=media" />
-                </li>
-                <li class="swiper-slide">
-                  <img src="https://firebasestorage.googleapis.com/v0/b/storage-image-779ac.appspot.com/o/Landing%2F3.png?alt=media" />
-                </li>
-                <li class="swiper-slide">
-                  <img src="https://firebasestorage.googleapis.com/v0/b/storage-image-779ac.appspot.com/o/Landing%2F4.png?alt=media" />
-                </li>
-                <li class="swiper-slide">
-                  <img src="https://firebasestorage.googleapis.com/v0/b/storage-image-779ac.appspot.com/o/Landing%2F5.png?alt=media" />
-                </li>
-              </ul>
-    
-              <div class="swiper-pagination"></div>
-            </div>
+          <div class="svc-foot">
+            <p class="svc-from"><span>Starting at</span>30,000 THB</p>
+            <a class="btn primary" href="mailto:zeven@flune.xyz?subject=New%20project">Tell me about your project</a>
           </div>
+        </article>
+        <article class="svc s1">
+          <span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span>
+          <h3>Backends and APIs</h3>
+          <p>REST and realtime APIs with Node.js, Bun, NestJS or FastAPI, on PostgreSQL or MongoDB, with auth and clear docs.</p>
+          <a class="price" href="mailto:zeven@flune.xyz?subject=Backend%20or%20API">Ask for a quote</a>
+        </article>
+        <article class="svc s2">
+          <span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+          <h3>Fix or extend your system</h3>
+          <p>Bugs, slow pages, new features, or moving an old project onto a cleaner stack without breaking what already works.</p>
+          <a class="price" href="mailto:zeven@flune.xyz?subject=Fix%20or%20extend%20a%20system">Ask for a quote</a>
+        </article>
+        <article class="svc s3">
+          <span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>
+          <h3>Automation and AI</h3>
+          <p>Scrapers, Discord bots, forecasts, computer vision and the small tools that save your team hours every week.</p>
+          <a class="price" href="mailto:zeven@flune.xyz?subject=Automation%20or%20AI">Ask for a quote</a>
+        </article>
+        <article class="svc s4">
+          <span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span>
+          <h3>Servers and deployment</h3>
+          <p>Docker, Cloudflare domains and Tunnel, Linux servers and game servers, set up and kept running.</p>
+          <a class="price" href="mailto:zeven@flune.xyz?subject=Servers%20and%20deployment">Ask for a quote</a>
+        </article>
+      </div>
+
+      <aside class="partner" aria-labelledby="partner-t">
+        <div class="partner-brand">
+          <img src="./src/partners/utotech-logo-white.webp" alt="Utotech" width="1600" height="379" loading="lazy">
+          <p class="partner-tag">Partner</p>
+        </div>
+        <div class="partner-copy">
+          <h3 id="partner-t">Bigger than one developer?</h3>
+          <p>When a project needs a whole team, I bring in Utotech, a Bangkok software house where I work as a Solution Developer. They plan, design, build and maintain web and mobile apps, UX/UI, IoT and AI, and business systems. Send them your requirements and they’ll scope it with you.</p>
+          <ul class="partner-steps">
+            <li><b>1</b>Send your requirements</li>
+            <li><b>2</b>Utotech scopes it with a team</li>
+            <li><b>3</b>Plan, build and maintain together</li>
+          </ul>
+        </div>
+        <div class="partner-cta">
+          <a class="btn primary" href="https://utotech.co.th/about#contact" rel="noopener">Send your requirements to Utotech</a>
+          <a class="price" href="https://utotech.co.th" rel="noopener">Visit utotech.co.th</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ===================== STACK ===================== -->
+    <section id="stack" class="stack-section">
+      <div class="section-head">
+        <h2 class="section-title">What I build with</h2>
+        <p class="section-lede">From the screen down to the network cable, the tools I use in each layer. I also ran FiveM and Minecraft servers and look after a large gaming community.</p>
+      </div>
+      <ol class="layers">
+        <li style="--i:0"><h3>Interface</h3><ul class="tools"><li><span class="ico" style="--icon:url(./src/icons/typescript.svg)" aria-hidden="true"></span>TypeScript</li><li><span class="ico" style="--icon:url(./src/icons/javascript.svg)" aria-hidden="true"></span>JavaScript</li><li><span class="ico" style="--icon:url(./src/icons/react.svg)" aria-hidden="true"></span>React</li><li><span class="ico" style="--icon:url(./src/icons/nextdotjs.svg)" aria-hidden="true"></span>Next.js</li><li><span class="ico" style="--icon:url(./src/icons/tailwindcss.svg)" aria-hidden="true"></span>Tailwind</li><li><span class="ico" style="--icon:url(./src/icons/shadcnui.svg)" aria-hidden="true"></span>shadcn/ui</li><li><span class="ico" style="--icon:url(./src/icons/daisyui.svg)" aria-hidden="true"></span>daisyUI</li><li><span class="ico txt" aria-hidden="true">RA</span>React Aria</li><li><span class="ico" style="--icon:url(./src/icons/i18next.svg)" aria-hidden="true"></span>i18next</li><li><span class="ico" style="--icon:url(./src/icons/xcode.svg)" aria-hidden="true"></span>Xcode</li><li><span class="ico" style="--icon:url(./src/icons/swift.svg)" aria-hidden="true"></span>Swift</li></ul></li>
+        <li style="--i:1"><h3>Server</h3><ul class="tools"><li><span class="ico" style="--icon:url(./src/icons/nodedotjs.svg)" aria-hidden="true"></span>Node.js</li><li><span class="ico" style="--icon:url(./src/icons/bun.svg)" aria-hidden="true"></span>Bun</li><li><span class="ico" style="--icon:url(./src/icons/express.svg)" aria-hidden="true"></span>Express</li><li><span class="ico" style="--icon:url(./src/icons/nestjs.svg)" aria-hidden="true"></span>NestJS</li><li><span class="ico" style="--icon:url(./src/icons/fastapi.svg)" aria-hidden="true"></span>FastAPI</li><li><span class="ico" style="--icon:url(./src/icons/go.svg)" aria-hidden="true"></span>Go</li><li><span class="ico" style="--icon:url(./src/icons/socketdotio.svg)" aria-hidden="true"></span>Socket.IO</li><li><span class="ico" style="--icon:url(./src/icons/jsonwebtokens.svg)" aria-hidden="true"></span>JWT</li><li><span class="ico" style="--icon:url(./src/icons/discorddotjs.svg)" aria-hidden="true"></span>discord.js</li></ul></li>
+        <li style="--i:2"><h3>Data</h3><ul class="tools"><li><span class="ico" style="--icon:url(./src/icons/postgresql.svg)" aria-hidden="true"></span>PostgreSQL</li><li><span class="ico" style="--icon:url(./src/icons/mongodb.svg)" aria-hidden="true"></span>MongoDB</li><li><span class="ico" style="--icon:url(./src/icons/firebase.svg)" aria-hidden="true"></span>Firebase</li><li><span class="ico" style="--icon:url(./src/icons/typeorm.svg)" aria-hidden="true"></span>TypeORM</li><li><span class="ico" style="--icon:url(./src/icons/mongoose.svg)" aria-hidden="true"></span>Mongoose</li><li><span class="ico" style="--icon:url(./src/icons/googlesheets.svg)" aria-hidden="true"></span>Sheets API</li></ul></li>
+        <li style="--i:3"><h3>Intelligence</h3><ul class="tools"><li><span class="ico" style="--icon:url(./src/icons/python.svg)" aria-hidden="true"></span>Python</li><li><span class="ico" style="--icon:url(./src/icons/tensorflow.svg)" aria-hidden="true"></span>TensorFlow</li><li><span class="ico" style="--icon:url(./src/icons/scikitlearn.svg)" aria-hidden="true"></span>scikit-learn</li><li><span class="ico" style="--icon:url(./src/icons/pandas.svg)" aria-hidden="true"></span>pandas</li><li><span class="ico" style="--icon:url(./src/icons/ultralytics.svg)" aria-hidden="true"></span>YOLO</li><li><span class="ico" style="--icon:url(./src/icons/opencv.svg)" aria-hidden="true"></span>OpenCV</li><li><span class="ico" style="--icon:url(./src/icons/jupyter.svg)" aria-hidden="true"></span>Jupyter</li><li><span class="ico txt" aria-hidden="true">LSTM</span>LSTM</li><li><span class="ico txt" aria-hidden="true">PDF</span>PyMuPDF</li></ul></li>
+        <li style="--i:4"><h3>Infrastructure</h3><ul class="tools"><li><span class="ico txt" aria-hidden="true">AWS</span>AWS</li><li><span class="ico" style="--icon:url(./src/icons/cloudflare.svg)" aria-hidden="true"></span>Cloudflare</li><li><span class="ico" style="--icon:url(./src/icons/docker.svg)" aria-hidden="true"></span>Docker</li><li><span class="ico" style="--icon:url(./src/icons/ubuntu.svg)" aria-hidden="true"></span>Ubuntu</li><li><span class="ico" style="--icon:url(./src/icons/linux.svg)" aria-hidden="true"></span>Linux</li><li><span class="ico txt" aria-hidden="true">WSL</span>WSL</li><li><span class="ico" style="--icon:url(./src/icons/digitalocean.svg)" aria-hidden="true"></span>DigitalOcean</li><li><span class="ico" style="--icon:url(./src/icons/githubpages.svg)" aria-hidden="true"></span>GitHub Pages</li><li><span class="ico txt" aria-hidden="true">NET</span>Networking</li></ul></li>
+        <li style="--i:5"><h3>Game servers</h3><ul class="tools"><li><span class="ico" style="--icon:url(./src/icons/fivem.svg)" aria-hidden="true"></span>FiveM</li><li><span class="ico txt" aria-hidden="true">MC</span>Minecraft</li><li><span class="ico txt" aria-hidden="true">CE</span>Conan Exiles</li><li><span class="ico" style="--icon:url(./src/icons/discord.svg)" aria-hidden="true"></span>Community</li></ul></li>
+      </ol>
+    </section>
+
+    <!-- ===================== LAB ===================== -->
+    <section id="lab" class="lab">
+      <div class="section-head">
+        <h2 class="section-title">Lab</h2>
+        <p class="section-lede">Small AI experiments running live in your browser: neural networks that evolve like my Flappy Bird project, reinforcement learning, and genetic algorithms.</p>
+      </div>
+
+      <div class="lab-grid">
+        <figure class="lab-card maze">
+          <canvas id="maze" width="840" height="520" aria-label="A maze where a blue player collects dots while two red chasers hunt it, played by a reinforcement learning agent"></canvas>
+          <figcaption>
+            <h3>Maze runner learns by reinforcement</h3>
+            <p>Reinforcement learning, live. The player gets +10 for a dot, −1 for every step and −500 when a chaser catches it, and after each move it adjusts how much it cares about each thing it can see. Training runs fast in the background; the maze shows what it has learned so far.</p>
+            <p class="w-title">What it has learned to care about</p>
+            <ul class="weights" id="maze-weights" aria-live="off"></ul>
+            <p class="lab-stats" id="maze-stats"></p>
+            <div class="buttons">
+              <button type="button" id="maze-speed" aria-pressed="false">Speed up</button>
+              <button type="button" id="maze-reset" class="ghost">Start over</button>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="lab-card runner">
+          <canvas id="runner" width="960" height="360" aria-label="Sixty runners jumping gaps, blocks and crawlers in a side-scrolling course, controlled by evolving neural networks"></canvas>
+          <figcaption>
+            <h3>Side-scroller learns to jump</h3>
+            <p>60 runners share one course full of gaps, blocks, crawlers and coins. Each network decides when to jump, and how high. Every generation gets a new course, so they have to learn the skill, not memorise the level.</p>
+            <p class="lab-stats" id="runner-stats"></p>
+            <div class="buttons">
+              <button type="button" id="runner-speed" aria-pressed="false">Speed up</button>
+              <button type="button" id="runner-reset" class="ghost">Start over</button>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="lab-card cars">
+          <canvas id="cars" width="960" height="480" aria-label="Sixty cars with distance sensors learning to drive around a twisting track, controlled by evolving neural networks"></canvas>
+          <figcaption>
+            <h3>Cars that learn to drive</h3>
+            <p>Each car sees the road through 5 distance sensors, drawn on the leader, and a small neural network decides how to steer and how hard to accelerate. The cars that get furthest breed the next generation, and once they can finish 3 laps, the fastest ones win.</p>
+            <p class="lab-stats" id="cars-stats"></p>
+            <div class="buttons">
+              <button type="button" id="cars-speed" aria-pressed="false">Speed up</button>
+              <button type="button" id="cars-reset" class="ghost">Start over</button>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="lab-card routes">
+          <canvas id="routes" width="1000" height="560" aria-label="A city map with streets, a park, closed roads, a river and four bridges; a delivery route along the streets gets shorter as a genetic algorithm searches; click a corner to add a stop"></canvas>
+          <figcaption>
+            <h3>Plan a delivery route</h3>
+            <p>A genetic algorithm plans the shortest round trip by road from the depot, numbering the stops in the order the van visits them. Distances follow the streets: some are closed for works, the park blocks the way, and the river can only be crossed at four bridges. When it settles, a new set of 5 stops, far apart, arrives. Click a street corner to add one.</p>
+            <p class="lab-stats" id="routes-stats"></p>
+            <div class="buttons">
+              <button type="button" id="routes-new">New stops</button>
+              <button type="button" id="routes-reset" class="ghost">Start over</button>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="lab-card evolve">
+          <canvas id="evolve" width="640" height="400" aria-label="Eighty white dots learning to fly through blue gates"></canvas>
+          <figcaption>
+            <h3>Learning by evolution</h3>
+            <p>80 dots, each flown by its own tiny neural network. When they all crash, the best ones breed the next generation. After a few generations, they start passing gates.</p>
+            <p class="lab-stats" id="evolve-stats"></p>
+            <div class="buttons">
+              <button type="button" id="evolve-speed" aria-pressed="false">Speed up ×10</button>
+              <button type="button" id="evolve-reset" class="ghost">Start over</button>
+            </div>
+          </figcaption>
+        </figure>
+
+
+
+
+
+        <div class="lab-card qr">
+          <div>
+            <h3>PromptPay QR maker</h3>
+            <p>Enter a phone number or national ID, and an amount if you want one. The QR is made on this page.</p>
+            <form id="qr-form" novalidate>
+              <label>PromptPay number
+                <input name="ppid" inputmode="numeric" autocomplete="off" placeholder="0812345678" required>
+              </label>
+              <label>Amount in baht (optional)
+                <input name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+              </label>
+              <button type="submit">Make QR</button>
+            </form>
+            <p class="qr-msg" id="qr-msg" aria-live="polite"></p>
+          </div>
+          <div class="qr-out qr-slot" id="qr-out"></div>
         </div>
       </div>
-    </div>
-  </section>
-  
-  <script type="module"> 
-    import { animate, scroll } from "https://cdn.jsdelivr.net/npm/motion@12.6.0/+esm"
+    </section>
 
-    const items = document.querySelectorAll(".img-container")
-    const progressBar = document.querySelector(".progresss-bar") 
+    <!-- ===================== STORY ===================== -->
+    <section id="story" class="story journey">
+      <div class="journey-side">
+        <h2 class="section-title">How I got here</h2>
+        <p class="journey-now" aria-hidden="true"><span id="journey-year">2020</span></p>
+        <p class="section-lede">From running game servers for a gaming community to building systems for clients, one year at a time.</p>
+      </div>
+      <div class="journey-main">
+        <div class="journey-line" aria-hidden="true"><span></span></div>
+        <ol class="steps">
+          <li class="step" data-year="2020">
+            <span class="step-dot" aria-hidden="true"></span>
+            <p class="step-year">2020</p>
+            <h3>Game servers and a community</h3>
+            <p>Started coding by running game servers: Minecraft (vanilla and modded), Conan Exiles, and scripts for an unofficial FiveM server. Learned Linux, WSL and networking along the way, and started looking after a gaming community.</p>
+            <ul class="tools mini" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/linux.svg)" aria-hidden="true"></span>Linux</li><li><span class="ico" style="--icon:url(./src/icons/ubuntu.svg)" aria-hidden="true"></span>Ubuntu</li><li><span class="ico" style="--icon:url(./src/icons/fivem.svg)" aria-hidden="true"></span>FiveM</li><li><span class="ico txt" aria-hidden="true">MC</span>Minecraft</li><li><span class="ico txt" aria-hidden="true">WSL</span>WSL</li></ul>
+          </li>
+          <li class="step" data-year="2021">
+            <span class="step-dot" aria-hidden="true"></span>
+            <p class="step-year">2021</p>
+            <h3>Discord bots and a dashboard</h3>
+            <p>Built Discord bots, then a web dashboard to configure and monitor them.</p>
+            <ul class="tools mini" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/python.svg)" aria-hidden="true"></span>Python</li><li><span class="ico" style="--icon:url(./src/icons/javascript.svg)" aria-hidden="true"></span>JavaScript</li><li><span class="ico" style="--icon:url(./src/icons/mongodb.svg)" aria-hidden="true"></span>MongoDB</li><li><span class="ico" style="--icon:url(./src/icons/discorddotjs.svg)" aria-hidden="true"></span>discord.js</li></ul>
+          </li>
+          <li class="step" data-year="2022">
+            <span class="step-dot" aria-hidden="true"></span>
+            <p class="step-year">2022</p>
+            <h3>First paid work</h3>
+            <p>First paid work as an outsourced frontend developer. Picked up GitHub, Jira and Figma.</p>
+            <ul class="tools mini" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/react.svg)" aria-hidden="true"></span>React</li><li><span class="ico" style="--icon:url(./src/icons/typescript.svg)" aria-hidden="true"></span>TypeScript</li><li><span class="ico txt" aria-hidden="true">JV</span>Java</li><li><span class="ico" style="--icon:url(./src/icons/firebase.svg)" aria-hidden="true"></span>Firebase</li><li><span class="ico txt" aria-hidden="true">github</span>GitHub</li></ul>
+          </li>
+          <li class="step" data-year="2023">
+            <span class="step-dot" aria-hidden="true"></span>
+            <p class="step-year">2023</p>
+            <h3>Over to the backend</h3>
+            <p>Moved to the backend side, then left outsourcing midway through the year.</p>
+            <ul class="tools mini" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/go.svg)" aria-hidden="true"></span>Go</li><li><span class="ico" style="--icon:url(./src/icons/python.svg)" aria-hidden="true"></span>Python</li><li><span class="ico" style="--icon:url(./src/icons/postgresql.svg)" aria-hidden="true"></span>PostgreSQL</li></ul>
+          </li>
+          <li class="step" data-year="2024">
+            <span class="step-dot" aria-hidden="true"></span>
+            <p class="step-year">2024</p>
+            <h3>My first AI models</h3>
+            <p>Built my own dashboard and started training my first AI models.</p>
+            <ul class="tools mini" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/python.svg)" aria-hidden="true"></span>Python</li><li><span class="ico" style="--icon:url(./src/icons/mongodb.svg)" aria-hidden="true"></span>MongoDB</li><li><span class="ico" style="--icon:url(./src/icons/postgresql.svg)" aria-hidden="true"></span>PostgreSQL</li><li><span class="ico txt" aria-hidden="true">HK</span>Heroku</li></ul>
+          </li>
+          <li class="step" data-year="2025">
+            <span class="step-dot" aria-hidden="true"></span>
+            <p class="step-year">2025</p>
+            <h3>Neural networks and computer vision</h3>
+            <p>Flappy Bird with neural networks, an LSTM forecast for pharmacy stock, and deep learning for car parking and licence plate detection with YOLO and CNNs. Ended the year on EightyCCTV, a parking lot that reads plates and tracks slots, and a self-hosted deploy service.</p>
+            <ul class="tools mini" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/python.svg)" aria-hidden="true"></span>Python</li><li><span class="ico" style="--icon:url(./src/icons/tensorflow.svg)" aria-hidden="true"></span>TensorFlow</li><li><span class="ico" style="--icon:url(./src/icons/ultralytics.svg)" aria-hidden="true"></span>YOLO</li><li><span class="ico txt" aria-hidden="true">AWS</span>AWS</li><li><span class="ico" style="--icon:url(./src/icons/docker.svg)" aria-hidden="true"></span>Docker</li></ul>
+          </li>
+          <li class="step" data-year="2026">
+            <span class="step-dot" aria-hidden="true"></span>
+            <p class="step-year" id="year-now">2026</p>
+            <h3>Utotech, and Flune on the side</h3>
+            <p>Solution Developer at Utotech. On the side, launched Flune and built a floor plan lot reader for a client. The busiest year so far: scroll back up and pick it in the city to see how busy.</p>
+            <ul class="tools mini" aria-label="Stack"><li><span class="ico" style="--icon:url(./src/icons/react.svg)" aria-hidden="true"></span>React</li><li><span class="ico" style="--icon:url(./src/icons/bun.svg)" aria-hidden="true"></span>Bun</li><li><span class="ico" style="--icon:url(./src/icons/nextdotjs.svg)" aria-hidden="true"></span>Next.js</li><li><span class="ico" style="--icon:url(./src/icons/fastapi.svg)" aria-hidden="true"></span>FastAPI</li><li><span class="ico" style="--icon:url(./src/icons/cloudflare.svg)" aria-hidden="true"></span>Cloudflare</li></ul>
+          </li>
+          <li class="step next">
+            <span class="step-dot" aria-hidden="true"></span>
+            <p class="step-year">Next</p>
+            <h3>Start my own company</h3>
+            <p>And keep building projects on the side.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-    scroll(
-      animate(".img-group", {
-        transform: ["none", `translateX(-${items.length - 1}00vw)`],
-      }),
-      { target: document.querySelector(".img-group-container") }
-    )
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="contact">
+      <h2 class="section-title">Let’s build something</h2>
+      <p class="section-lede">I’m a Solution Developer at Utotech. For collaborations and side projects, email me.</p>
+      <a class="mail" href="mailto:zeven@flune.xyz">zeven@flune.xyz</a>
+      <p class="links"><a href="https://github.com/ZeveNor">GitHub</a> <a href="https://donate.flune.xyz">Flune</a></p>
 
-    scroll(animate(".progresss-bar", { scaleX: [0, 1, 1 ,0] }), {
-      target: document.querySelector(".img-group-container"),
-    })
+      <div class="donate">
+        <div class="qr-out" id="donate-qr" role="img" aria-label="PromptPay QR code for donations"></div>
+        <div>
+          <h3>Support my work</h3>
+          <p lang="th">สแกนคิวอาร์พร้อมเพย์เพื่อสนับสนุนผลงานของผม</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  </script>
-  
-  <script src="./uptime.js"></script>
-  <script src="./qrcodeEngine.js"></script>
-  <script>
-     VANTA.GLOBE({  
-       el: ".bg",
-       mouseControls: true,
-       touchControls: true,
-       gyroControls: false,
-       scale: 1.00,  
-       scaleMobile: 1.00,
-       backgroundColor: 0x20202 
-     }) 
-
-    const container = document.querySelector('.container-swap');
-      if (container) {
-        const swapy = Swapy.createSwapy(container);
-      } else {
-        console.error('Swapy container not found or missing data-swapy attribute.');
-      }
-  </script>
+  <footer class="foot">
+    <p>Built by Zev. Contribution data from GitHub, via github-contributions-api.</p>
+  </footer>
 </body>
 </html>
