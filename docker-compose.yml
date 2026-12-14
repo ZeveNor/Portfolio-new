@@ -1,0 +1,16 @@
+name: portfolio
+
+services:
+  web:
+    build: ./apps/web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8400:80" # Cloudflare Tunnel points at http://localhost:8400
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+
+  # chat:
+  #   build: ./apps/chat
+  #   restart: unless-stopped
+  #   environment:
+  #     - PORT=3000

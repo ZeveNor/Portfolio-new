@@ -1,0 +1,20 @@
+:80 {
+	encode zstd gzip
+
+	# Chat (later): add the chat service in docker-compose.yml, then uncomment
+	# handle /api/* {
+	# 	reverse_proxy chat:3000
+	# }
+	# handle /ws {
+	# 	reverse_proxy chat:3000
+	# }
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+}
